@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#6b1d36" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="آمال" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>آمال — جامع الحسن</title>
+  <style>
+    :root {
+      --burgundy: #6b1d36;
+      --burgundy-dark: #430f20;
+      --tutti-soft: #ead4dc;
+      --ivory: #f6efe4;
+      --ivory-card: #fbf4e9;
+      --gold: #c59b38;
+      --gold-bright: #e4c26a;
+      --gold-soft: #f3e4c3;
+      --olive: #4a5a3a;
+      --text: #27151c;
+      --muted: #5d4950;
+      --border: #d4bc9d;
+      --err-tajweed: #f8c8c8;
+      --err-tajweed-txt: #7c1818;
+      --err-tashkeel: #cde5ff;
+      --err-tashkeel-txt: #0d47a1;
+      --err-forget: #c8f0d8;
+      --err-forget-txt: #1b5e20;
+      --ok-soft: #e4f3ec;
+      --ok-text: #1c6343;
+      --no-soft: #f9e4e6;
+      --no-text: #8d2431;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { width: 100%; overflow-x: hidden; margin: 0; }
+    body {
+      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(197,155,56,0.18), transparent 36%),
+        radial-gradient(circle at 86% 86%, rgba(107,29,54,0.14), transparent 42%),
+        linear-gradient(180deg, #f8f1e6 0%, #eadbc6 100%);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.55;
+      padding-bottom: 62px;
+      position: relative;
+    }
+
+    .arch-backdrop {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.14;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240' viewBox='0 0 360 240'%3E%3Cpath d='M20 240 V120 Q20 42 100 28 Q180 42 180 120 V240' fill='none' stroke='%236b1d36' stroke-width='1.5'/%3E%3Cpath d='M180 240 V120 Q180 42 260 28 Q340 42 340 120 V240' fill='none' stroke='%23c59b38' stroke-width='1.5'/%3E%3Ccircle cx='100' cy='58' r='10' fill='none' stroke='%234a5a3a' stroke-width='1.1'/%3E%3Ccircle cx='260' cy='58' r='10' fill='none' stroke='%234a5a3a' stroke-width='1.1'/%3E%3C/svg%3E");
+      background-size: 360px 240px;
+    }
+
+    .heritage-header {
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(180deg, rgba(248,239,226,0.98), rgba(236,219,198,0.98));
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(67,15,32,0.12);
+      padding: 10px 14px 12px;
+    }
+    .header-topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .header-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; font-weight: 800; color: var(--burgundy-dark); }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 8px; }
+    .brand-logo-sm { width: 42px; height: 42px; border-radius: 12px; object-fit: contain; border: 1.5px solid var(--gold); background: #fffaf3; padding: 2px; box-shadow: 0 3px 8px rgba(67,15,32,0.12); }
+    .logo-badge { padding: 4px 14px; border-radius: 999px; background: linear-gradient(180deg, var(--burgundy), var(--burgundy-dark)); color: #ffe9b3; border: 1.5px solid var(--gold); font-size: 14px; font-weight: 900; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-btn { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--burgundy); background: #fffaf3; color: var(--burgundy-dark); font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .pill-btn.gold { background: linear-gradient(180deg, #faeac6, #e6c88a); border-color: var(--burgundy-dark); }
+
+    .prayers-strip { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+    .prayer-card {
+      position: relative; background: linear-gradient(180deg, #fffcf6, #f2e2ca);
+      border: 1.5px solid #c9ad88; border-radius: 12px; padding: 7px 6px; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; color: var(--burgundy-dark);
+    }
+    .prayer-head { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 800; }
+    .prayer-card strong { font-size: 14px; font-weight: 900; }
+    .prayer-card.next { background: linear-gradient(145deg, var(--burgundy-dark), var(--burgundy)); color: #fff6df; border-color: var(--gold-bright); }
+    .prayer-card.next::after {
+      content: "القادمة"; position: absolute; top: -8px; left: 8px;
+      background: linear-gradient(180deg, #f8e8c4, var(--gold)); color: var(--burgundy-dark);
+      font-size: 9px; font-weight: 900; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--burgundy-dark);
+    }
+
+    .app-shell { position: relative; z-index: 1; display: flex; width: 100%; min-height: calc(100vh - 150px); }
+    .side-rail { width: 64px; flex: 0 0 64px; background: linear-gradient(180deg, rgba(246,233,218,0.95), rgba(232,211,188,0.95)); border-inline-end: 2.5px solid var(--gold); padding: 12px 6px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .rail-home, .rail-btn { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; cursor: pointer; }
+    .rail-home { background: linear-gradient(180deg, var(--burgundy), var(--burgundy-dark)); color: #ffe9b3; border: 1.5px solid var(--gold); }
+    .rail-btn { background: #fffaf3; color: var(--burgundy-dark); border: 1.5px solid #c9af8e; }
+    .rail-btn svg, .rail-home svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+    .main-area { flex: 1 1 auto; min-width: 0; padding: 16px 18px 34px; max-width: 1280px; width: 100%; margin: 0 auto; }
+
+    .verse-ribbon {
+      background: linear-gradient(90deg, rgba(239,224,202,0.92), rgba(255,250,242,0.98), rgba(239,224,202,0.92));
+      border: 1.5px solid var(--gold); border-radius: 999px; padding: 9px 18px;
+      text-align: center; font-size: 14px; font-weight: 800; color: var(--burgundy-dark); margin-bottom: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .ribbon-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 8px; border: 1px solid var(--gold); background: #fffaf3; padding: 2px; }
+
+    .student-tiles-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .heritage-tile {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,251,244,0.97) 0%, rgba(242,226,204,0.97) 100%);
+      border: 1.5px solid #c3a176; border-radius: 22px; padding: 18px 12px 16px;
+      cursor: pointer; font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+      min-height: 196px; box-shadow: inset 0 0 0 2px rgba(255,253,249,0.92), 0 10px 22px rgba(67,15,32,0.1);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .heritage-tile::before, .heritage-tile::after { content: ""; position: absolute; top: 9px; width: 14px; height: 14px; border-top: 2px solid var(--gold); opacity: 0.78; pointer-events: none; }
+    .heritage-tile::before { inset-inline-end: 9px; border-inline-end: 2px solid var(--gold); border-start-end-radius: 6px; }
+    .heritage-tile::after  { inset-inline-start: 9px; border-inline-start: 2px solid var(--gold); border-start-start-radius: 6px; }
+    .heritage-tile:hover { transform: translateY(-4px); border-color: var(--burgundy); }
+
+    .tile-circle-wrap {
+      width: 112px; height: 112px; border-radius: 50%; padding: 4px;
+      background: linear-gradient(145deg, var(--gold-bright), var(--gold) 45%, var(--burgundy-dark));
+      display: grid; place-items: center; box-shadow: 0 10px 20px rgba(67,15,32,0.18);
+    }
+    .tile-circle-inner {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: radial-gradient(circle at 30% 22%, #fffdf8 0%, #f1e1c8 72%, #e4cfa9 100%);
+      border: 2px solid rgba(255,250,240,0.9); overflow: hidden; display: grid; place-items: center;
+    }
+    .tile-fallback { display: grid; place-items: center; width: 58px; height: 58px; color: var(--burgundy-dark); }
+    .tile-fallback svg { width: 52px; height: 52px; stroke: var(--burgundy-dark); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .tile-label { font-size: 16px; font-weight: 900; color: var(--burgundy-dark); text-align: center; line-height: 1.3; }
+
+    .muezzin-footer {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 35;
+      background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy), var(--burgundy-dark));
+      color: #fff6e4; border-top: 2px solid var(--gold);
+      padding: 8px 16px; display: flex; justify-content: space-between; align-items: center;
+      gap: 10px; font-size: 12px; font-weight: 800;
+    }
+
+    .card { background: rgba(251,244,233,0.97); border: 1.5px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(67,15,32,0.08); width: 100%; }
+    .brand-title { margin: 0; color: var(--burgundy-dark); font-size: 22px; font-weight: 900; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .auth-logo { width: 132px; height: 132px; object-fit: contain; border-radius: 24px; border: 2.5px solid var(--gold); background: #fffaf3; padding: 8px; margin: 0 auto 12px; display: block; box-shadow: 0 12px 26px rgba(67,15,32,0.14); }
+
+    .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 16px 0; }
+    .tab-btn { padding: 11px 8px; border-radius: 12px; border: 1.5px solid var(--burgundy); background: #fff; color: var(--burgundy); font-weight: 800; font-size: 14px; cursor: pointer; font-family: inherit; }
+    .tab-btn.active { background: var(--burgundy); color: #fff; }
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 14px; font-weight: 800; margin-bottom: 5px; color: var(--burgundy); }
+    .field input, .field select, .field textarea { width: 100%; padding: 11px 12px; border-radius: 11px; border: 1.5px solid var(--border); background: #fff; font-family: inherit; font-size: 14px; }
+    .btn { width: 100%; padding: 11px 14px; border-radius: 12px; border: none; font-family: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .btn-primary { background: var(--burgundy); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--burgundy-dark); }
+    .btn-ok { background: var(--ok-text); color: #fff; }
+    .btn-no { background: var(--no-text); color: #fff; }
+    .btn-outline { background: #fff; border: 1.5px solid var(--burgundy); color: var(--burgundy); padding: 8px 12px; font-size: 13px; border-radius: 11px; cursor: pointer; font-family: inherit; font-weight: 800; display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .msg { margin-top: 10px; padding: 10px 12px; border-radius: 11px; font-size: 13px; display: none; }
+    .msg.err { display: block; background: var(--no-soft); color: var(--no-text); border: 1px solid #e7b8be; }
+
+    .full-view-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 2px solid var(--gold-soft); }
+    .student-progress-strip { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; background: rgba(255,250,242,0.96); border: 1.5px solid var(--border); border-radius: 16px; padding: 10px 16px; margin-bottom: 14px; }
+    .q-track { flex: 1 1 180px; height: 12px; background: #e8dfd3; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .q-fill { height: 100%; width: 0%; border-radius: 999px; transition: width 0.35s ease; }
+
+    .panel-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .panel-title { margin: 0 0 10px; font-size: 16px; font-weight: 900; color: var(--burgundy-dark); }
+    .actions-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge-tag { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--burgundy-dark); font-size: 12px; font-weight: 800; }
+
+    /* المصحف */
+    .mushaf-shell { display: grid; grid-template-columns: 1fr 270px; gap: 12px; align-items: start; }
+    .mushaf-page { background: #fffdf8; border: 2px solid var(--burgundy); border-radius: 18px; padding: 16px; direction: rtl; }
+    .mushaf-page.night { background: #1c1216; color: #f6e9dc; border-color: var(--gold); }
+    .surah-banner { margin: 12px 0 8px; padding: 8px 12px; text-align: center; font-weight: 900; font-size: 17px; color: var(--burgundy-dark); background: linear-gradient(90deg, transparent, var(--gold-soft), transparent); border-top: 2px solid var(--burgundy); border-bottom: 2px solid var(--burgundy); border-radius: 8px; }
+    .mushaf-text { font-family: "Amiri", "Scheherazade New", "Traditional Arabic", serif; font-size: 27px; line-height: 2.4; text-align: justify; direction: rtl; }
+    .q-word { display: inline; padding: 1px 3px; border-radius: 6px; cursor: pointer; }
+    .q-word.hide-verse { filter: blur(7px); user-select: none; }
+    .q-word.show-err.red { background: var(--err-tajweed); color: var(--err-tajweed-txt); }
+    .q-word.show-err.blue { background: var(--err-tashkeel); color: var(--err-tashkeel-txt); }
+    .q-word.show-err.green { background: var(--err-forget); color: var(--err-forget-txt); }
+    .ayah-num { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 4px; margin: 0 2px; border-radius: 50%; border: 1.5px solid var(--burgundy); background: var(--gold-soft); color: var(--burgundy-dark); font-family: "Tajawal", sans-serif; font-size: 11px; font-weight: 800; }
+    .mushaf-menu { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+    .teacher-box { background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; }
+    .color-chip { border: 1.5px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer; font-family: inherit; }
+    .color-chip.selected { outline: 2.5px solid var(--burgundy-dark); }
+
+    /* السوق والأذكار والكتب */
+    .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+    .shop-item { border: 1px solid var(--border); border-radius: 15px; background: #fff; padding: 12px; display: flex; flex-direction: column; gap: 7px; }
+    .shop-thumb-wrap { width: 100%; height: 135px; border-radius: 11px; overflow: hidden; background: var(--ivory); border: 1px solid var(--border); display: grid; place-items: center; }
+    .shop-thumb { width: 100%; height: 100%; object-fit: cover; }
+    .amal-mall-banner { background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy)); color: #fff; border-radius: 16px; padding: 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; border: 2px solid var(--gold); }
+    .dhikr-cats-grid { display: flex; flex-direction: column; gap: 9px; }
+    .dhikr-cat-btn { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border-radius: 14px; border: 1.5px solid var(--border); background: linear-gradient(180deg, #fffdf8, #f5e7d2); color: var(--burgundy-dark); font-family: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
+    .dhikr-card-item { background: #fffdf8; border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 16px; margin-bottom: 10px; }
+    .dhikr-card-item.done { border-color: #79b898; background: #f4fbf7; }
+    .dhikr-card-text { font-family: "Amiri", "Traditional Arabic", serif; font-size: var(--dhikr-font-size, 23px); line-height: 2.05; text-align: center; margin: 8px 0 12px; }
+    .dhikr-count-btn { min-width: 110px; padding: 8px 14px; border-radius: 999px; border: 2px solid var(--olive); background: #fff; color: var(--olive); font-family: inherit; font-size: 13px; font-weight: 900; cursor: pointer; }
+    .dhikr-count-btn.done { background: #1c8c58; border-color: #1c8c58; color: #fff; }
+    .taat-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: #fff; border: 1px solid var(--border); border-radius: 13px; padding: 12px 14px; margin-bottom: 9px; flex-wrap: wrap; }
+    .status-pill { padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: var(--ivory); color: var(--text); font-family: inherit; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .status-pill.ok-active { background: var(--ok-soft); color: var(--ok-text); border-color: #8bc4a8; }
+    .status-pill.no-active { background: var(--no-soft); color: var(--no-text); border-color: #e4a9b1; }
+    .books-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+    .book-card { border: 1px solid var(--border); border-radius: 14px; background: #fff; padding: 12px; }
+
+    /* تحداني (3 مسارات) وخطط الإجازة */
+    .paths-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .path-card { background: linear-gradient(180deg, #fffdf8, #f4e5ce); border: 1.5px solid var(--gold); border-radius: 16px; padding: 14px 10px; text-align: center; cursor: pointer; font-family: inherit; font-weight: 900; color: var(--burgundy-dark); font-size: 15px; }
+    .path-card.active { background: linear-gradient(145deg, var(--burgundy-dark), var(--burgundy)); color: #fff6e4; }
+    .days-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 7px; margin-top: 12px; }
+    .day-box { aspect-ratio: 1 / 1; border-radius: 10px; border: 1.5px solid var(--burgundy); background: #fff; color: var(--burgundy-dark); display: grid; place-items: center; font-weight: 900; font-size: 13px; cursor: pointer; }
+    .day-box.done { background: var(--burgundy); color: #ffe9b3; border-color: var(--gold); }
+    .juz-map-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+    .juz-box { aspect-ratio: 1 / 1; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; color: var(--burgundy-dark); display: grid; place-items: center; font-weight: 900; cursor: pointer; font-size: 13px; }
+    .juz-box.done { background: var(--ok-soft); border-color: #1c6343; color: var(--ok-text); }
+    .juz-box.weak { background: var(--no-soft); border-color: #8d2431; color: var(--no-text); }
+
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; background: #fff; border-radius: 12px; overflow: hidden; }
+    table.data-table th, table.data-table td { padding: 8px 10px; border: 1px solid var(--border); text-align: right; }
+    table.data-table th { background: var(--tutti-soft); color: var(--burgundy-dark); font-weight: 900; }
+
+    /* القبلة */
+    .qibla-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .qibla-dial-wrap { position: relative; width: 240px; aspect-ratio: 1 / 1; border-radius: 50%; padding: 11px; background: linear-gradient(145deg, var(--gold), #fffdf9 45%, var(--burgundy)); }
+    .qibla-dial { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle, #fffdf9 52%, #f7efe4 100%); border: 3px solid var(--burgundy); position: relative; display: grid; place-items: center; }
+    .qibla-needle { position: relative; width: 20px; height: 136px; transition: transform 0.25s ease; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+    .needle-north { width: 0; height: 0; border-left: 9px solid transparent; border-right: 9px solid transparent; border-bottom: 66px solid var(--burgundy-dark); }
+    .needle-south { width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 66px solid var(--gold); }
+    .kaaba-orbit { position: absolute; inset: 0; pointer-events: none; transition: transform 0.25s ease; }
+    .kaaba-marker { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); width: 26px; height: 26px; border-radius: 6px; background: var(--burgundy-dark); border: 2px solid var(--gold); display: grid; place-items: center; font-size: 12px; }
+
+    /* باركود الطالبة */
+    .qr-img-frame { background: #fff; padding: 14px; border-radius: 16px; border: 2.5px solid var(--burgundy); box-shadow: 0 8px 20px rgba(67,15,32,0.1); display: grid; place-items: center; }
+    .qr-img-frame img { width: 190px; height: 190px; display: block; }
+
+    /* الإعدادات (مطابقة للصورة 3) */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(39,21,28,0.58); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 12px; }
+    .modal-card { width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; background: var(--ivory-card); border: 2px solid var(--gold); border-radius: 22px; }
+    .settings-hero { background: var(--tutti-soft); padding: 16px 20px; border-bottom: 2px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .settings-body { padding: 14px 16px; }
+    .settings-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; flex-wrap: wrap; }
+    .muezzin-row { display: flex; justify-content: space-between; align-items: center; padding: 9px 11px; border: 1.5px solid var(--border); border-radius: 11px; background: var(--ivory); margin-bottom: 6px; cursor: pointer; }
+    .muezzin-row.selected { border-color: var(--burgundy); background: var(--gold-soft); }
+    .time-edit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .toast-banner { position: fixed; bottom: 54px; inset-inline-start: 14px; z-index: 80; max-width: calc(100vw - 28px); background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy)); color: #fff6e4; border: 2px solid var(--gold); border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+    .hidden { display: none !important; }
+
+    /* التجاوب المثالي للجوال: شبكتين منظمتين متناسقتين تماماً */
+    @media (max-width: 960px) {
+      .mushaf-shell { grid-template-columns: 1fr; }
+      .student-tiles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 680px) {
+      .heritage-header { padding: 8px 10px 10px; }
+      .header-topbar { justify-content: center; text-align: center; }
+      .header-meta { justify-content: center; font-size: 12px; gap: 5px; }
+      .brand-logo-sm { width: 34px; height: 34px; }
+      .logo-badge { font-size: 12px; padding: 3px 10px; }
+      .pill-btn { font-size: 12px; padding: 5px 10px; }
+      .app-shell { flex-direction: column; }
+      .side-rail { width: 100%; flex: none; flex-direction: row; justify-content: center; flex-wrap: wrap; border-inline-end: none; border-bottom: 2px solid var(--gold); padding: 7px 6px; gap: 6px; }
+      .rail-home, .rail-btn { width: 34px; height: 34px; border-radius: 9px; }
+      .rail-home svg, .rail-btn svg { width: 16px; height: 16px; }
+      .prayers-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+      .prayer-card { padding: 5px 4px; border-radius: 10px; }
+      .prayer-head { font-size: 11px; }
+      .prayer-card strong { font-size: 12px; }
+      .student-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .heritage-tile { min-height: 146px; padding: 14px 8px 12px; border-radius: 18px; gap: 9px; }
+      .tile-circle-wrap { width: 76px; height: 76px; }
+      .tile-fallback svg { width: 34px; height: 34px; }
+      .tile-label { font-size: 13.5px; }
+      .paths-grid { grid-template-columns: 1fr; }
+      .juz-map-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      .time-edit-grid { grid-template-columns: repeat(2, 1fr); }
+      .main-area { padding: 12px 10px 26px; }
+      .card { padding: 14px 12px; border-radius: 16px; }
+      .shop-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .shop-thumb-wrap { height: 105px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="arch-backdrop" aria-hidden="true"></div>
+
+  <header class="heritage-header">
+    <div class="header-topbar">
+      <div class="header-meta">
+        <span class="brand-lockup">
+          <img src="icon-192.png" alt="شعار آمال جامع الحسن" class="brand-logo-sm" onerror="this.style.display='none'" />
+          <span class="logo-badge" id="brandBadge">آمال • جامع الحسن</span>
+        </span>
+        <span id="dateLine"></span>
+        <span id="clockLine"></span>
+        <span id="nextPrayerLine" style="color:var(--burgundy);"></span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="pill-btn gold" onclick="openFullView('shop')"><span>★</span><span id="topWalletLabel">نقاط: 0</span></button>
+        <button type="button" class="pill-btn" id="supportBtnLabel" onclick="openSupportModal()">خدمة العملاء</button>
+        <button type="button" class="pill-btn" id="settingsBtnLabel" onclick="openSettingsModal()">الإعدادات</button>
+      </div>
+    </div>
+    <div class="prayers-strip" id="prayerGrid"></div>
+  </header>
+
+  <div class="app-shell">
+    <aside id="sideRail" class="side-rail hidden">
+      <button type="button" class="rail-home" title="الرئيسية" onclick="backToStudentHome()"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg></button>
+      <button type="button" class="rail-btn" title="قرآني" onclick="openFullView('quran')"><svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5A2.5 2.5 0 0 1 22 21V5.5Z"/></svg></button>
+      <button type="button" class="rail-btn" title="قسم الإهداء والتقدير" onclick="openFullView('shop')"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1 10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 9Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg></button>
+      <button type="button" class="rail-btn" title="أخبار" onclick="openFullView('news')"><svg viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h7M7 13h7"/></svg></button>
+      <button type="button" class="rail-btn" title="طاعاتك" onclick="openFullView('taat')"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/></svg></button>
+      <button type="button" class="rail-btn" title="الأذكار" onclick="openFullView('dhikr')"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6" stroke-dasharray="2 3"/><path d="M12 16v4"/></svg></button>
+      <button type="button" class="rail-btn" title="القبلة" onclick="openFullView('qibla')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5"/></svg></button>
+      <button type="button" class="rail-btn" title="كتبي" onclick="openFullView('books')"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h7"/></svg></button>
+      <button type="button" class="rail-btn" title="تحدّاني" onclick="openFullView('challenge')"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M12 14v5M8 20h8"/></svg></button>
+      <button type="button" class="rail-btn" title="باركود الحضور" onclick="openFullView('qr')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7h-7z"/></svg></button>
+    </aside>
+
+    <main class="main-area">
+      <!-- بوابة الدخول -->
+      <section id="authSection" class="card" style="max-width:520px; margin:14px auto;">
+        <img src="icon-192.png" alt="شعار آمال جامع الحسن" class="auth-logo" onerror="this.style.display='none'" />
+        <h1 class="brand-title" style="text-align:center;">آمال — جامع الحسن</h1>
+        <p class="subtitle" style="text-align:center;">بوابة إدارة حلقات القرآن الكريم</p>
+        <div class="tabs">
+          <button id="tabStudent" class="tab-btn active" onclick="switchAuthTab('student')">دخول الطالبة</button>
+          <button id="tabTeacher" class="tab-btn" onclick="switchAuthTab('teacher')">دخول المعلمة</button>
+          <button id="tabRegister" class="tab-btn" onclick="switchAuthTab('register')">طالبة جديدة</button>
+        </div>
+
+        <form id="studentLoginForm" onsubmit="handleStudentLogin(event)">
+          <div class="field"><label>رمز الطالبة أو الاسم الكامل</label><input type="text" id="stuLoginId" required /></div>
+          <div class="field"><label>كلمة المرور</label><input type="password" id="stuLoginPass" required /></div>
+          <button class="btn btn-primary" type="submit">دخول الطالبة</button>
+        </form>
+
+        <form id="teacherLoginForm" class="hidden" onsubmit="handleTeacherLogin(event)">
+          <div class="field"><label>اسم الآنسة / المشرفة</label><input type="text" id="teacherNameInput" required /></div>
+          <div class="field"><label>رمز الإدارة</label><input type="password" id="teacherPassInput" required /></div>
+          <button class="btn btn-gold" type="submit">دخول لوحة المعلمة</button>
+        </form>
+
+        <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+          <div class="field"><label>الاسم الثلاثي للطالبة</label><input type="text" id="regName" required /></div>
+          <div class="field"><label>الجلسة / الحلقة</label><select id="regSession"><option value="جلسة الصباح">جلسة الصباح</option><option value="جلسة العصر">جلسة العصر</option><option value="جلسة المساء">جلسة المساء</option></select></div>
+          <div class="field"><label>كلمة المرور</label><input type="password" id="regPass" required minlength="4" /></div>
+          <div class="field"><label>عدد الأجزاء المحفوظة (0 إلى 30)</label><input type="number" id="regJuz" min="0" max="30" value="0" required /></div>
+          <button class="btn btn-gold" type="submit">إنشاء حساب الطالبة (+20 نقطة)</button>
+        </form>
+        <div id="authMsg" class="msg"></div>
+      </section>
+
+      <!-- واجهة المعلمة -->
+      <section id="teacherHome" class="hidden">
+        <div class="student-progress-strip">
+          <div><strong id="teacherWelcome" style="font-size:17px; color:var(--burgundy-dark);"></strong></div>
+          <button class="btn-outline" onclick="logoutAll()">تسجيل الخروج</button>
+        </div>
+        <div class="verse-ribbon">
+          <img src="icon-192.png" alt="شعار" class="ribbon-logo" onerror="this.style.display='none'" />
+          <span>✦ لوحة المعلمة — جامع الحسن ✦</span>
+        </div>
+        <div class="student-tiles-grid">
+          <button type="button" class="heritage-tile" onclick="openTeacherView('tScan')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7h-7z"/></svg></div></div></div>
+            <div class="tile-label">الباركود والكاميرا</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openTeacherView('tChallenge')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M12 14v5M8 20h8"/></svg></div></div></div>
+            <div class="tile-label">أطلق تحدي</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openTeacherView('tPlans')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h7M8 11h5"/></svg></div></div></div>
+            <div class="tile-label">خطط الإجازة</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openTeacherView('tRecite')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5A2.5 2.5 0 0 1 22 21V5.5Z"/></svg></div></div></div>
+            <div class="tile-label">تسميع</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openTeacherView('tStudents')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg></div></div></div>
+            <div class="tile-label">طالباتي</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- واجهة الطالبة -->
+      <section id="studentHome" class="hidden">
+        <div class="student-progress-strip">
+          <div><strong id="studentNameDisplay" style="font-size:16px; color:var(--burgundy-dark);"></strong><span id="studentSessionDisplay" class="subtitle" style="margin-inline-start:6px; font-weight:700;"></span></div>
+          <div class="q-track"><div id="qProgressFill" class="q-fill"></div></div>
+          <strong id="qProgressPct" style="color:var(--burgundy-dark);">0%</strong>
+        </div>
+
+        <div class="verse-ribbon">
+          <img src="icon-192.png" alt="شعار" class="ribbon-logo" onerror="this.style.display='none'" />
+          <span>✦ خيركم من تعلم القرآن وعلمه — اجعلي وردك ثابتاً ولو يسيراً ✦</span>
+        </div>
+
+        <div class="student-tiles-grid">
+          <button type="button" class="heritage-tile" onclick="openFullView('quran')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H11v16H4.5A2.5 2.5 0 0 0 2 21V5.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H13v16h6.5A2.5 2.5 0 0 1 22 21V5.5Z"/></svg></div></div></div>
+            <div class="tile-label">قرآني</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openFullView('shop')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><path d="M4 9h16l-1 10a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 9Z"/><path d="M8 9V7a4 4 0 0 1 8 0v2"/></svg></div></div></div>
+            <div class="tile-label">قسم الإهداء والتقدير</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openFullView('news')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><path d="M5 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/><path d="M7 9h7M7 13h7"/></svg></div></div></div>
+            <div class="tile-label">أخبار</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openFullView('taat')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5Z"/></svg></div></div></div>
+            <div class="tile-label">طاعاتك</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openFullView('dhikr')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="6" stroke-dasharray="2 3"/><path d="M12 16v3"/><path d="M10.5 21h3"/></svg></div></div></div>
+            <div class="tile-label">الأذكار</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openFullView('qibla')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5"/></svg></div></div></div>
+            <div class="tile-label">القبلة</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openFullView('books')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M8 7h7M8 11h5"/></svg></div></div></div>
+            <div class="tile-label">كتبي</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openFullView('challenge')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M12 14v5M8 20h8"/></svg></div></div></div>
+            <div class="tile-label">تحدّاني</div>
+          </button>
+          <button type="button" class="heritage-tile" onclick="openFullView('qr')">
+            <div class="tile-circle-wrap"><div class="tile-circle-inner"><div class="tile-fallback"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h7v7h-7z"/></svg></div></div></div>
+            <div class="tile-label">رقمي والباركود</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- الشاشة التفصيلية الموحدة -->
+      <section id="fullViewSection" class="card hidden">
+        <div class="full-view-header">
+          <h2 id="fullViewTitle" class="brand-title" style="font-size:19px;"></h2>
+          <button class="btn-outline" id="backFromFullBtn" onclick="handleFullViewBack()">← العودة</button>
+        </div>
+
+        <!-- أخبار -->
+        <div id="viewNews" class="hidden">
+          <div class="panel-box" style="text-align:center; padding:26px 18px; font-size:20px; font-weight:900; color:var(--burgundy-dark); background:linear-gradient(180deg,#fffdf8,#f5e8d5);">
+            ليست الحياة تعيسة لكن قلوبنا بالبعد عن الله كئيبة
+          </div>
+        </div>
+
+        <!-- قسم الإهداء والتقدير -->
+        <div id="viewShop" class="hidden">
+          <div class="amal-mall-banner">
+            <div><div style="font-size:22px; font-weight:900; color:#ffe9b3;">قسم الإهداء والتقدير</div><div style="font-size:13px;">استبدلي نقاطك بهدايا مميزة</div></div>
+            <div id="shopBalanceText" style="font-weight:800; color:#ffe9b3;"></div>
+          </div>
+          <div class="shop-grid" id="shopGrid"></div>
+        </div>
+
+        <!-- قرآني -->
+        <div id="viewQuran" class="hidden">
+          <div class="mushaf-shell">
+            <div id="mushafPage" class="mushaf-page">
+              <div class="full-view-header" style="margin-bottom:10px;">
+                <div><strong id="mushafSurahTitle" style="color:var(--burgundy);">مصحف المدينة — حفص (الرسم العثماني)</strong> <span id="mushafPageBadge" class="badge-tag">1 / 604</span></div>
+              </div>
+              <div id="teacherBox" class="teacher-box hidden">
+                <strong style="color:var(--burgundy-dark);">تحديد أخطاء التسميع (تظهر للطالبة بنفس الألوان):</strong>
+                <div class="actions-row" style="margin-top:8px;">
+                  <button type="button" class="color-chip selected" style="background:var(--err-tajweed); color:var(--err-tajweed-txt);" onclick="selectMark('red', this)">أحمر — خطأ تجويدي</button>
+                  <button type="button" class="color-chip" style="background:var(--err-tashkeel); color:var(--err-tashkeel-txt);" onclick="selectMark('blue', this)">أزرق — خطأ تشكيلي</button>
+                  <button type="button" class="color-chip" style="background:var(--err-forget); color:var(--err-forget-txt);" onclick="selectMark('green', this)">أخضر — نسيان</button>
+                  <button type="button" class="color-chip" style="background:#fff;" onclick="selectMark('clear', this)">إزالة التظليل</button>
+                </div>
+                <div class="actions-row" style="margin-top:10px; border-top:1px dashed var(--burgundy); padding-top:8px;">
+                  <label style="font-size:13px; font-weight:800;">تقييم التسميع (يظهر للمعلمة فقط):</label>
+                  <select id="recitationGradeSelect" style="padding:6px 10px; border-radius:10px; border:1px solid var(--border); font-family:inherit; font-weight:800;">
+                    <option value="ضعيف">ضعيف</option>
+                    <option value="متوسط">متوسط</option>
+                    <option value="جيد">جيد</option>
+                    <option value="جيد جداً">جيد جداً (+20 نقطة)</option>
+                    <option value="ممتاز">ممتاز (+20 نقطة)</option>
+                    <option value="احترافي">احترافي (+20 نقطة)</option>
+                  </select>
+                  <button type="button" class="btn-primary" style="width:auto; padding:7px 14px; border-radius:10px;" onclick="completeRecitationSession()">حفظ التسميع والتقييم</button>
+                </div>
+              </div>
+              <div id="mushafStatus" class="subtitle"></div>
+              <div id="mushafContent" class="mushaf-text"></div>
+              <div class="actions-row" style="justify-content:space-between; margin-top:14px;">
+                <button type="button" class="btn-outline" onclick="loadMushafPage(currentMushafPage - 1)">← السابقة</button>
+                <button type="button" id="btnMarkPageRead" class="btn-gold" style="width:auto; padding:8px 18px; border-radius:11px;" onclick="markQuranPageRead()">تم القراءة ✓ (+10 نقاط)</button>
+                <button type="button" class="btn-outline" onclick="loadMushafPage(currentMushafPage + 1)">التالية →</button>
+              </div>
+            </div>
+            <aside class="mushaf-menu">
+              <div class="field"><label>رقم الصفحة (1 - 604)</label><div style="display:flex; gap:6px;"><input type="number" id="pageJumpInput" min="1" max="604" value="1" /><button class="btn-primary" style="width:auto; padding:0 12px; border-radius:10px;" onclick="loadMushafPage(document.getElementById('pageJumpInput').value)">اذهب</button></div></div>
+              <div class="field"><label>الفهرس (السورة)</label><select id="surahSelect" onchange="jumpToSurah(this.value)"></select></div>
+              <button type="button" class="btn-outline" style="width:100%; justify-content:center;" onclick="toggleNightMushaf()">الوضع الليلي</button>
+              <button type="button" class="btn-outline" style="width:100%; justify-content:center;" onclick="toggleHideVerses()">إخفاء الآيات</button>
+            </aside>
+          </div>
+        </div>
+
+        <!-- الأذكار الكاملة -->
+        <div id="viewDhikr" class="hidden">
+          <div id="dhikrCategoriesView" class="dhikr-cats-grid"></div>
+          <div id="dhikrReaderView" class="hidden">
+            <div class="actions-row" style="justify-content:space-between; margin-bottom:10px;">
+              <div class="actions-row">
+                <button type="button" class="btn-outline" onclick="renderDhikrCategories()">← الأقسام</button>
+                <strong id="dhikrActiveTitle" style="color:var(--burgundy-dark);"></strong>
+                <span id="dhikrCompletedBadge" class="badge-tag"></span>
+              </div>
+              <div class="actions-row">
+                <button type="button" class="btn-outline" onclick="changeDhikrFontSize(2)">ع+</button>
+                <button type="button" class="btn-outline" onclick="changeDhikrFontSize(-2)">ع-</button>
+              </div>
+            </div>
+            <div id="dhikrCardsList"></div>
+          </div>
+        </div>
+
+        <!-- طاعاتك -->
+        <div id="viewTaat" class="hidden">
+          <div id="taatList"></div>
+          <div id="taatSummary" style="font-weight:800; color:var(--burgundy); margin-top:8px;"></div>
+        </div>
+
+        <!-- كتبي -->
+        <div id="viewBooks" class="hidden">
+          <div class="books-grid" id="booksGrid"></div>
+          <div class="panel-box" style="margin-top:12px;">
+            <h3 class="panel-title">دفتر ملاحظات القراءة</h3>
+            <div class="field"><textarea id="bookNotesInput" rows="3" placeholder="اكتبي فائدة أو صفحة للتسميع..."></textarea></div>
+            <button type="button" class="btn-primary" style="width:auto; padding:8px 16px; border-radius:10px;" onclick="saveBookNotes()">حفظ الملاحظة</button>
+            <span id="bookNotesStatus" class="subtitle" style="margin-right:8px;"></span>
+          </div>
+        </div>
+
+        <!-- القبلة -->
+        <div id="viewQibla" class="hidden">
+          <div class="qibla-stage">
+            <div class="subtitle" id="qiblaCitySub">دمشق • 1382 KM عن الكعبة</div>
+            <div class="qibla-dial-wrap"><div class="qibla-dial">
+              <div id="qiblaNeedle" class="qibla-needle"><div class="needle-north"></div><div class="needle-south"></div></div>
+              <div id="kaabaOrbit" class="kaaba-orbit"><div class="kaaba-marker">🕋</div></div>
+            </div></div>
+            <strong id="qiblaDegLabel" style="font-size:20px; color:var(--burgundy-dark);">164°</strong>
+          </div>
+        </div>
+
+        <!-- تحدّاني: 3 مسارات -->
+        <div id="viewChallenge" class="hidden">
+          <div class="paths-grid">
+            <button type="button" id="pathBtn1" class="path-card active" onclick="switchChallengePath(1)">1. تحدياتي (من المعلمة)</button>
+            <button type="button" id="pathBtn2" class="path-card" onclick="switchChallengePath(2)">2. تحدّاني (مع الصديقات)</button>
+            <button type="button" id="pathBtn3" class="path-card" onclick="switchChallengePath(3)">3. طريق إجازتي</button>
+          </div>
+          <div id="challengePath1" class="panel-box"></div>
+          <div id="challengePath2" class="panel-box hidden">
+            <h3 class="panel-title">أنشئي تحدياً بينك وبين صديقاتك</h3>
+            <div class="field"><label>عنوان التحدي (مثال: الالتزام بالسنن)</label><input type="text" id="friendChTitle" placeholder="مثال: الالتزام بالسنن الرواتب" /></div>
+            <div class="field"><label>السؤال اليومي (نعم / لا)</label><input type="text" id="friendChQ" placeholder="مثال: هل صليتِ سنة الظهر اليوم؟" /></div>
+            <button type="button" class="btn-primary" style="width:auto; padding:9px 18px; border-radius:11px;" onclick="createFriendChallenge()">إرسال التحدي للصديقات</button>
+            <div id="friendChList" style="margin-top:14px;"></div>
+          </div>
+          <div id="challengePath3" class="panel-box hidden"></div>
+        </div>
+
+        <!-- باركود الطالبة -->
+        <div id="viewQr" class="hidden">
+          <div style="display:flex; flex-direction:column; align-items:center; gap:12px; background:#fff; padding:22px 16px; border-radius:18px; border:1.5px solid var(--border);">
+            <strong style="color:var(--burgundy); font-size:17px;">رقمك وباركود الحضور والغياب</strong>
+            <div id="studentQrBox" class="qr-img-frame"></div>
+            <div id="studentQrText" style="font-weight:900; font-size:18px; color:var(--burgundy-dark);"></div>
+            <div id="studentAttendanceStatus" class="subtitle" style="font-weight:800; color:var(--ok-text);"></div>
+          </div>
+        </div>
+
+        <!-- شاشات المعلمة -->
+        <div id="viewTScan" class="hidden">
+          <div class="panel-box">
+            <h3 class="panel-title">تصوير الباركود أو تسجيل الرقم</h3>
+            <div class="actions-row" style="margin-bottom:10px;">
+              <input type="text" id="manualQrCode" placeholder="رقم الطالبة (مثال: M-101)" style="flex:1; padding:10px; border-radius:10px; border:1.5px solid var(--border);" />
+              <button type="button" class="btn-primary" style="width:auto; padding:10px 18px; border-radius:10px;" onclick="handleScannedCode(document.getElementById('manualQrCode').value)">تم (تسجيل حضور +10)</button>
+            </div>
+            <div class="actions-row">
+              <button type="button" class="btn-gold" style="width:auto; padding:9px 14px; border-radius:10px;" onclick="startQrScanner()">فتح الكاميرا</button>
+              <button type="button" class="btn-outline" onclick="stopQrScanner()">إغلاق الكاميرا</button>
+              <button type="button" class="btn-no" style="width:auto; padding:9px 14px; border-radius:10px;" onclick="finalizeSessionAbsence()">اعتماد الغياب لبقية الحلقة (-10)</button>
+            </div>
+            <video id="qrVideo" class="hidden" style="width:100%; max-width:340px; border-radius:12px; border:2px solid var(--burgundy); margin-top:10px;"></video>
+          </div>
+          <div class="panel-box">
+            <h3 class="panel-title">سجل الحضور اليوم</h3>
+            <div id="attendanceLog"></div>
+          </div>
+        </div>
+
+        <div id="viewTChallenge" class="hidden">
+          <div class="panel-box">
+            <h3 class="panel-title">إطلاق تحدٍ جديد (ينتقل القديم للأرشيف تلقائياً)</h3>
+            <div class="field"><label>اسم التحدي</label><input type="text" id="tNewChTitle" placeholder="مثال: صون الحواس" /></div>
+            <div class="field"><label>الأسئلة (كل سؤال في سطر)</label><textarea id="tNewChQs" rows="3" placeholder="اكتبي كل سؤال في سطر منفصل..."></textarea></div>
+            <div class="actions-row">
+              <div class="field" style="flex:1;"><label>وقت فتح الأسئلة (24 ساعة)</label><input type="time" id="tNewChStart" value="19:00" /></div>
+              <div class="field" style="flex:1;"><label>وقت انتهاء التقديم</label><input type="time" id="tNewChEnd" value="20:00" /></div>
+            </div>
+            <button type="button" class="btn-primary" style="width:auto; padding:10px 18px; border-radius:11px;" onclick="launchTeacherChallenge()">إطلاق التحدي ونقل السابق للأرشيف</button>
+          </div>
+          <div class="panel-box">
+            <h3 class="panel-title">جدول نتائج التحدي الحالي والمراتب</h3>
+            <div id="tActiveChResults"></div>
+          </div>
+          <div class="panel-box">
+            <h3 class="panel-title">ردود القبول والرفض (مع سبب الرفض)</h3>
+            <div id="tChResponses"></div>
+          </div>
+          <div class="panel-box">
+            <h3 class="panel-title">أرشيف التحديات السابقة</h3>
+            <div id="tChArchive"></div>
+          </div>
+        </div>
+
+        <div id="viewTPlans" class="hidden">
+          <div class="panel-box">
+            <h3 class="panel-title">خطط الإجازة للطالبات</h3>
+            <div id="tPlansList"></div>
+          </div>
+        </div>
+
+        <div id="viewTRecite" class="hidden">
+          <div class="panel-box">
+            <h3 class="panel-title">بدء تسميع جديد</h3>
+            <div class="field"><label>رقم / كود المعلمة</label><input type="text" id="recTeacherCode" placeholder="مثال: T-01" value="T-01" /></div>
+            <div class="field"><label>رقم / كود الطالبة</label><input type="text" id="recStudentCode" placeholder="مثال: M-101" /></div>
+            <button type="button" class="btn-gold" style="width:auto; padding:10px 18px; border-radius:11px;" onclick="startTeacherRecitation()">فتح مصحف الطالبة للتسميع</button>
+          </div>
+        </div>
+
+        <div id="viewTStudents" class="hidden">
+          <div class="panel-box">
+            <h3 class="panel-title">طالباتي وسجل التسميع وخريطة المصحف</h3>
+            <div id="tStudentsList"></div>
+          </div>
+          <div id="tStudentDetail" class="panel-box hidden"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="muezzin-footer">
+    <span id="muezzinFooterLabel">المؤذن: الشيخ عمر هاشم العربي</span>
+    <span id="muezzinFooterStatus">دمشق</span>
+  </footer>
+
+  <!-- نافذة الإعدادات (مطابقة للصورة 3) -->
+  <div id="settingsModal" class="modal-backdrop hidden" onclick="if(event.target.id==='settingsModal') closeSettingsModal()">
+    <div class="modal-card">
+      <div class="settings-hero">
+        <div>
+          <h3 class="brand-title" style="font-size:21px;">الإعدادات</h3>
+          <div id="settingsAccountTitle" style="font-weight:800; color:var(--burgundy-dark); margin-top:4px; font-size:15px;">زائرة</div>
+          <div id="settingsAccountSub" class="subtitle" style="font-size:13px;"></div>
+        </div>
+        <button type="button" class="btn-outline" onclick="closeSettingsModal()">إغلاق</button>
+      </div>
+      <div class="settings-body">
+        <div class="settings-row">
+          <strong>اللغة / Language</strong>
+          <select id="langSelect" onchange="changeLanguage()" style="width:auto; padding:7px 12px; border-radius:10px; border:1px solid var(--border); font-family:inherit; font-weight:700;">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+
+        <div class="settings-row">
+          <div style="flex:1 1 200px;">
+            <strong>تفعيل الأذان</strong>
+            <div class="subtitle" style="font-size:12px;">إشعار + رسالة الأذان حتى إذا لم يكن التطبيق مفتوحاً في الواجهة</div>
+          </div>
+          <div class="actions-row">
+            <button type="button" class="btn-outline" onclick="enableBgAzan()">تفعيل إشعارات الخلفية</button>
+            <input type="checkbox" id="azanEnabledCheck" onchange="toggleAzanSection()" style="width:20px; height:20px; accent-color:var(--burgundy);" />
+          </div>
+        </div>
+
+        <div id="muezzinBox" class="panel-box hidden">
+          <div id="muezzinList"></div>
+          <audio id="muezzinAudioPlayer" controls style="width:100%; margin-top:8px;"></audio>
+          <button type="button" class="btn btn-primary" style="margin-top:8px;" onclick="assignSelectedMuezzin()">تعيين</button>
+        </div>
+
+        <div class="settings-row">
+          <strong>تعديل أوقات الصلاة</strong>
+          <input type="checkbox" id="editPrayerToggle" onchange="togglePrayerEditBox()" style="width:20px; height:20px; accent-color:var(--burgundy);" />
+        </div>
+        <div id="prayerEditBox" class="panel-box hidden">
+          <div class="time-edit-grid" id="prayerTimeInputs"></div>
+          <div class="actions-row" style="margin-top:10px;">
+            <button type="button" class="btn-primary" style="width:auto; padding:8px 14px; border-radius:10px;" onclick="savePrayerTimes()">حفظ الأوقات</button>
+            <button type="button" class="btn-outline" onclick="resetPrayerTimes()">استعادة دمشق</button>
+          </div>
+        </div>
+
+        <div class="settings-row" style="flex-direction:column; align-items:stretch;">
+          <strong>تغيير كلمة المرور</strong>
+          <div class="actions-row" style="margin-top:8px; flex-wrap:nowrap;">
+            <input type="password" id="newPassInput" placeholder="كلمة المرور الجديدة" style="flex:1; padding:9px 12px; border-radius:10px; border:1px solid var(--border); font-family:inherit;" />
+            <button type="button" class="btn-primary" style="width:auto; padding:9px 16px; border-radius:10px;" onclick="updateAccountPassword()">تحديث</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="background:#8f1d38;" onclick="logoutAll()">تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة خدمة العملاء -->
+  <div id="supportModal" class="modal-backdrop hidden" onclick="if(event.target.id==='supportModal') document.getElementById('supportModal').classList.add('hidden')">
+    <div class="modal-card" style="padding:14px; display:flex; flex-direction:column; height:380px;">
+      <div class="full-view-header"><strong>خدمة العملاء</strong><button type="button" class="btn-outline" onclick="document.getElementById('supportModal').classList.add('hidden')">إغلاق</button></div>
+      <div id="chatMessages" style="flex:1; overflow-y:auto; background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:6px;"></div>
+      <form onsubmit="sendChatMessage(event)" style="display:flex; gap:8px; margin-top:8px;"><input type="text" id="chatInput" required placeholder="اكتبي رسالتك..." style="flex:1; padding:9px; border-radius:10px; border:1px solid var(--border);" /><button type="submit" class="btn btn-primary" style="width:auto; padding:0 16px;">إرسال</button></form>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner hidden">
+    <span id="toastText"></span>
+    <button type="button" class="btn-outline" style="padding:2px 8px; font-size:11px;" onclick="document.getElementById('toastBanner').classList.add('hidden')">✕</button>
+  </div>
+
+  <script src="qrcode.min.js" onerror="void(0)"></script>
+  <script>
+    const K = {
+      students: "amal_v2_students",
+      role: "amal_v2_role",
+      activeStu: "amal_v2_active_stu",
+      teacherName: "amal_v2_teacher_name",
+      attendance: "amal_v2_attendance",
+      taat: "amal_v2_taat",
+      dhikr: "amal_v2_dhikr",
+      marks: "amal_v2_marks",
+      recitations: "amal_v2_recitations",
+      settings: "amal_v2_settings",
+      activeCh: "amal_v2_active_challenge",
+      chArchive: "amal_v2_ch_archive",
+      chResp: "amal_v2_ch_responses",
+      chSubs: "amal_v2_ch_submissions",
+      friendCh: "amal_v2_friend_challenges",
+      plans: "amal_v2_ijaza_plans",
+      booksNotes: "amal_v2_books_notes",
+      chat: "amal_v2_chat",
+      mushafCache: "amal_v2_mushaf_cache",
+      azanFired: "amal_v2_azan_fired"
+    };
+    const ADMIN_PASS = "الحسن 979791";
+    const DEFAULT_PRAYERS = [
+      { name: "الفجر", time: "06:05" }, { name: "الشروق", time: "07:40" },
+      { name: "الظهر", time: "12:41" }, { name: "العصر", time: "15:19" },
+      { name: "المغرب", time: "17:41" }, { name: "العشاء", time: "19:01" }
+    ];
+    const MUEZZINS = [
+      { id: 0, name: "الشيخ عبد الباسط عبد الصمد", file: "audio/azan-0.mp3" },
+      { id: 1, name: "الشيخ عمر هاشم العربي", file: "audio/azan-1.mp3" },
+      { id: 2, name: "الأذان المكي", file: "audio/azan-2.mp3" },
+      { id: 3, name: "الشيخ محمود خليل الحصري", file: "audio/azan-7.mp3" }
+    ];
+    const SHOP_ITEMS = [
+      { id: "s1", img: "assets/shop-1.jpg", title: "الساعة", cost: 500 },
+      { id: "s2", img: "assets/shop-2.jpg", title: "فنجان منقط", cost: 200 },
+      { id: "s3", img: "assets/shop-3.jpg", title: "مطارة حافظة للحرارة", cost: 300 },
+      { id: "s4", img: "assets/shop-4.jpg", title: "حقيبة قماشية", cost: 400 },
+      { id: "s5", img: "assets/shop-5.jpg", title: "سماعات رأس", cost: 200 },
+      { id: "s6", img: "assets/shop-6.jpg", title: "ساعة يد", cost: 400 }
+    ];
+    const BOOKS_LIST = [
+      { title: "تحفة الأطفال", cat: "تجويد", summary: "منظومة مختصرة في أحكام النون الساكنة والتنوين والمدود." },
+      { title: "المقدمة الجزرية", cat: "تجويد", summary: "مرجع المخارج والصفات والوقف والابتداء." },
+      { title: "التفسير الميسر", cat: "تفسير", summary: "فهم معاني الآيات بأسلوب واضح ومباشر." },
+      { title: "ضبط المتشابهات", cat: "حفظ", summary: "تنبيهات عملية لتثبيت المواضع المتشابهة." }
+    ];
+
+    const DHIKR_CATS = [
+      {
+        id: "wakeup", title: "أذكار الاستيقاظ من النوم",
+        items: [
+          { text: "الحمد لله الذي أحيانا بعد ما أماتنا وإليه النشور.", count: 1 },
+          { text: "الحمد لله الذي عافاني في جسدي وردّ عليّ روحي وأذن لي بذكره.", count: 1 },
+          { text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، ولا حول ولا قوة إلا بالله العلي العظيم، ربِّ اغفر لي.", count: 1 }
+        ]
+      },
+      {
+        id: "morning", title: "أذكار الصباح",
+        items: [
+          { text: "قراءة آية الكرسي (مرة واحدة)، سورة الإخلاص (3 مرات)، سورة الفلق (3 مرات)، سورة الناس (3 مرات).", count: 1 },
+          { text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، ربِّ أسألك خير ما في هذا اليوم وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم وشر ما بعده.", count: 1 },
+          { text: "أصبحنا على فطرة الإسلام وعلى كلمة الإخلاص، وعلى دين نبينا محمد صلى الله عليه وسلم، وعلى ملة أبينا إبراهيم حنيفاً مسلماً وما كان من المشركين.", count: 1 },
+          { text: "اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.", count: 1 },
+          { text: "اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.", count: 1 },
+          { text: "اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ وأبوء بذنبي، فاغفر لي فإنه لا يغفر الذنوب إلا أنت.", count: 1 },
+          { text: "اللهم إني أسألك علماً نافعاً، ورزقاً طيباً، وعملاً متقبلاً.", count: 1 },
+          { text: "اللهم إني أعوذ بك من الهم والحزن، وأعوذ بك من العجز والكسل، وأعوذ بك من الجبن والبخل، وأعوذ بك من غلبة الدين وقهر الرجال.", count: 1 },
+          { text: "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً ورسولاً.", count: 3 },
+          { text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", count: 3 },
+          { text: "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت.", count: 3 },
+          { text: "سبحان الله وبحمده عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته.", count: 3 },
+          { text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", count: 100 },
+          { text: "سبحان الله وبحمده.", count: 100 },
+          { text: "أستغفر الله وأتوب إليه.", count: 100 }
+        ]
+      },
+      {
+        id: "evening", title: "أذكار المساء",
+        items: [
+          { text: "قراءة آية الكرسي (مرة واحدة)، الإخلاص والفلق والناس (3 مرات).", count: 1 },
+          { text: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", count: 1 },
+          { text: "اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.", count: 1 },
+          { text: "يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين.", count: 1 },
+          { text: "اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.", count: 1 },
+          { text: "اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت.", count: 1 },
+          { text: "رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.", count: 3 },
+          { text: "أعوذ بكلمات الله التامات من شر ما خلق.", count: 3 },
+          { text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", count: 3 },
+          { text: "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.", count: 7 },
+          { text: "اللهم صلّ وسلم على نبينا محمد.", count: 10 },
+          { text: "سبحان الله وبحمده.", count: 100 },
+          { text: "أستغفر الله وأتوب إليه.", count: 100 }
+        ]
+      },
+      {
+        id: "after_prayer", title: "الأذكار بعد الصلاة المكتوبة",
+        items: [
+          { text: "أستغفر الله (3 مرات). اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام.", count: 1 },
+          { text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير، اللهم لا مانع لما أعطيت ولا معطي لما منعت ولا ينفع ذا الجد منك الجد.", count: 1 },
+          { text: "لا حول ولا قوة إلا بالله، لا إله إلا الله ولا نعبد إلا إياه، له النعمة وله الفضل وله الثناء الحسن.", count: 1 },
+          { text: "سبحان الله (33)، الحمد لله (33)، الله أكبر (33)، ثم تمام المئة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", count: 1 },
+          { text: "قراءة آية الكرسي (مرة واحدة)، والمعوذات بعد كل صلاة (وثلاث مرات بعد الفجر والمغرب).", count: 1 },
+          { text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد يحيي ويميت وهو على كل شيء قدير (بعد المغرب والفجر).", count: 10 }
+        ]
+      },
+      {
+        id: "sleep", title: "أذكار النوم",
+        items: [
+          { text: "جمع الكفين والنفث فيهما وقراءة الإخلاص والفلق والناس ومسح ما استطاع من الجسد (3 مرات).", count: 3 },
+          { text: "قراءة آية الكرسي (مرة واحدة).", count: 1 },
+          { text: "قراءة آخر آيتين من سورة البقرة (آمن الرسول... إلى آخر السورة).", count: 1 },
+          { text: "باسمك اللهم أموت وأحيا.", count: 3 },
+          { text: "باسمك ربي وضعت جنبي وبك أرفعه، فإن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.", count: 1 },
+          { text: "اللهم قني عذابك يوم تبعث عبادك.", count: 3 },
+          { text: "الحمد لله الذي أطعمنا وسقانا وكفانا وآوانا، فكم ممن لا كافي له ولا مؤوي.", count: 1 },
+          { text: "اللهم أسلمت نفسي إليك، وفوضت أمري إليك، ووجهت وجهي إليك، رغبة ورهبة إليك، آمنت بكتابك الذي أنزلت وبنبيك الذي أرسلت.", count: 1 },
+          { text: "سبحان الله (33)، الحمد لله (33)، الله أكبر (34).", count: 1 }
+        ]
+      }
+    ];
+
+    const MOTIVATION_QUOTES = [
+      "كل خطوة صغيرة في الحفظ تقرّبك من تاج الوقار.",
+      "الثبات اليومي القليل خير من كثير منقطع.",
+      "القرآن صبر ومحبة، فابدئي يومك بآية تحفظينها بإتقان.",
+      "ما حفظتِه اليوم سيضيء قلبك غداً."
+    ];
+
+    const lsGet = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (_) { return def; } };
+    const lsSet = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    let activeRole = null, currentStudent = null, activeTeacherName = "", activeRecitationStudentId = null, activeRecitationTeacherCode = "T-01";
+    let currentMushafPage = 1, selectedMark = "red", nightMushaf = false, hideVerses = false;
+    let activeDhikrCatId = null, dhikrFontSize = 23, qrStream = null, scanTimer = null;
+    let appSettings = lsGet(K.settings, { lang: "ar", azanEnabled: false, muezzinIndex: 1, prayers: DEFAULT_PRAYERS });
+
+    function ensureDefaultChallenge() {
+      if (!localStorage.getItem(K.activeCh)) {
+        lsSet(K.activeCh, {
+          id: "ch-default-1",
+          title: "صون الحواس",
+          questions: [
+            "هل صنتِ عينيكِ من كل ما يؤذيها؟",
+            "هل صنتِ لسانكِ من الكلام الجارح العاري؟",
+            "هل صنتِ سمعكِ من الأصوات التي تهمش القلوب وتفتن العقل؟"
+          ],
+          startTime: "19:00",
+          endTime: "20:00",
+          createdAt: new Date().toLocaleString("ar-SY")
+        });
+      }
+    }
+
+    function showToast(msg) {
+      document.getElementById("toastText").textContent = msg;
+      document.getElementById("toastBanner").classList.remove("hidden");
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => document.getElementById("toastBanner").classList.add("hidden"), 5000);
+    }
+
+    function getStudents() { return lsGet(K.students, []); }
+    function saveStudents(list) { lsSet(K.students, list); }
+
+    function adjustPoints(stuId, delta, reason) {
+      const list = getStudents();
+      const s = list.find(x => x.id === stuId);
+      if (!s) return;
+      s.points = Math.max(0, (Number(s.points) || 0) + Number(delta));
+      saveStudents(list);
+      if (currentStudent && currentStudent.id === stuId) {
+        currentStudent = s;
+        document.getElementById("topWalletLabel").textContent = `نقاط: ${s.points}`;
+      }
+      if (reason) showToast(`${delta >= 0 ? "+" : ""}${delta} نقطة (${reason})`);
+    }
+
+    /* الصلاة والأذان */
+    function checkPrayers() {
+      const now = new Date(), min = now.getHours() * 60 + now.getMinutes(), pad = n => String(n).padStart(2, "0");
+      document.getElementById("dateLine").textContent = `${now.getFullYear()}/${pad(now.getMonth()+1)}/${pad(now.getDate())}`;
+      document.getElementById("clockLine").textContent = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      let nextIdx = appSettings.prayers.findIndex(p => { const [h, m] = p.time.split(":").map(Number); return h * 60 + m > min; });
+      if (nextIdx === -1) nextIdx = 0;
+      const np = appSettings.prayers[nextIdx];
+      document.getElementById("nextPrayerLine").textContent = `القادمة: ${np.name} (${np.time})`;
+      document.getElementById("prayerGrid").innerHTML = appSettings.prayers.map((pr, i) => `
+        <div class="prayer-card ${i === nextIdx ? "next" : ""}"><div class="prayer-head">${pr.name}</div><strong>${pr.time}</strong></div>
+      `).join("");
+
+      if (appSettings.azanEnabled) {
+        const fired = lsGet(K.azanFired, {}), dayKey = now.toISOString().slice(0, 10);
+        if (!fired[dayKey]) fired[dayKey] = [];
+        appSettings.prayers.forEach(p => {
+          if (p.name === "الشروق") return;
+          const [h, m] = p.time.split(":").map(Number);
+          const pMin = h * 60 + m;
+          if (pMin - min === 5 && !fired[dayKey].includes(`pre-${p.name}`)) {
+            fired[dayKey].push(`pre-${p.name}`); lsSet(K.azanFired, fired);
+            const msg = `تبقى لصلاة ${p.name} 5 دقائق (${p.time})`;
+            showToast(msg);
+            if ("Notification" in window && Notification.permission === "granted") new Notification("آمال — تذكير الصلاة", { body: msg });
+          }
+          if (pMin === min && !fired[dayKey].includes(`at-${p.name}`)) {
+            fired[dayKey].push(`at-${p.name}`); lsSet(K.azanFired, fired);
+            const mu = MUEZZINS[appSettings.muezzinIndex] || MUEZZINS[1];
+            const msg = `حان الآن موعد أذان ${p.name} — المؤذن: ${mu.name}`;
+            showToast(msg);
+            const audio = new Audio(mu.file);
+            audio.play().catch(() => {
+              if ("Notification" in window && Notification.permission === "granted") new Notification("حان وقت الصلاة", { body: msg });
+            });
+          }
+        });
+      }
+    }
+
+    /* الإعدادات (مطابقة للصورة 3) */
+    function openSettingsModal() {
+      document.getElementById("settingsAccountTitle").textContent = currentStudent ? currentStudent.name : (activeRole === "teacher" ? "لوحة المعلمة" : "زائرة");
+      document.getElementById("settingsAccountSub").textContent = currentStudent ? `${currentStudent.id} • ${currentStudent.session}` : (activeRole === "teacher" ? activeTeacherName : "");
+      document.getElementById("langSelect").value = appSettings.lang || "ar";
+      document.getElementById("azanEnabledCheck").checked = Boolean(appSettings.azanEnabled);
+      document.getElementById("muezzinBox").classList.toggle("hidden", !appSettings.azanEnabled);
+      document.getElementById("muezzinList").innerHTML = MUEZZINS.map(m => `
+        <div class="muezzin-row ${appSettings.muezzinIndex === m.id ? "selected" : ""}" onclick="previewMuezzin(${m.id})">
+          <strong>${m.name}</strong>
+        </div>
+      `).join("");
+      document.getElementById("prayerTimeInputs").innerHTML = appSettings.prayers.map((p, i) => `
+        <div class="field" style="margin-bottom:0;"><label>${p.name}</label><input type="time" id="pt_${i}" value="${p.time}" /></div>
+      `).join("");
+      document.getElementById("settingsModal").classList.remove("hidden");
+    }
+    function closeSettingsModal() {
+      const audio = document.getElementById("muezzinAudioPlayer");
+      if (audio) { audio.pause(); audio.currentTime = 0; }
+      document.getElementById("settingsModal").classList.add("hidden");
+    }
+    function changeLanguage() {
+      appSettings.lang = document.getElementById("langSelect").value;
+      document.documentElement.lang = appSettings.lang;
+      document.documentElement.dir = appSettings.lang === "en" ? "ltr" : "rtl";
+      lsSet(K.settings, appSettings);
+    }
+    async function enableBgAzan() {
+      if (!("Notification" in window)) { showToast("المتصفح لا يدعم الإشعارات."); return; }
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        appSettings.azanEnabled = true;
+        document.getElementById("azanEnabledCheck").checked = true;
+        document.getElementById("muezzinBox").classList.remove("hidden");
+        lsSet(K.settings, appSettings);
+        showToast("تم تفعيل إشعارات الخلفية والأذان بنجاح.");
+      } else showToast("لم يتم منح إذن الإشعارات.");
+    }
+    function toggleAzanSection() {
+      appSettings.azanEnabled = document.getElementById("azanEnabledCheck").checked;
+      document.getElementById("muezzinBox").classList.toggle("hidden", !appSettings.azanEnabled);
+      lsSet(K.settings, appSettings);
+    }
+    function togglePrayerEditBox() {
+      document.getElementById("prayerEditBox").classList.toggle("hidden", !document.getElementById("editPrayerToggle").checked);
+    }
+    function savePrayerTimes() {
+      appSettings.prayers = appSettings.prayers.map((p, i) => ({ ...p, time: document.getElementById(`pt_${i}`)?.value || p.time }));
+      lsSet(K.settings, appSettings); checkPrayers(); showToast("تم حفظ أوقات الصلاة.");
+    }
+    function resetPrayerTimes() {
+      appSettings.prayers = DEFAULT_PRAYERS.map(p => ({ ...p }));
+      lsSet(K.settings, appSettings); openSettingsModal(); checkPrayers();
+    }
+    function updateAccountPassword() {
+      const np = document.getElementById("newPassInput").value.trim();
+      if (np.length < 4) { showToast("كلمة المرور يجب أن تكون 4 أحرف على الأقل."); return; }
+      if (!currentStudent) { showToast("تغيير كلمة المرور متاح لحساب الطالبة."); return; }
+      const list = getStudents(), s = list.find(x => x.id === currentStudent.id);
+      if (s) { s.pass = np; saveStudents(list); currentStudent = s; document.getElementById("newPassInput").value = ""; showToast("تم تحديث كلمة المرور."); }
+    }
+    function previewMuezzin(id) {
+      appSettings.muezzinIndex = id;
+      const mu = MUEZZINS[id];
+      const audio = document.getElementById("muezzinAudioPlayer");
+      if (audio && mu) { audio.src = mu.file; audio.play().catch(() => {}); }
+      openSettingsModal();
+    }
+    function assignSelectedMuezzin() {
+      lsSet(K.settings, appSettings);
+      const mu = MUEZZINS[appSettings.muezzinIndex] || MUEZZINS[1];
+      document.getElementById("muezzinFooterLabel").textContent = `المؤذن: ${mu.name}`;
+      showToast(`تم تعيين المؤذن: ${mu.name}`);
+      closeSettingsModal();
+    }
+
+    /* المصادقة */
+    function switchAuthTab(tab) {
+      ["student", "teacher", "register"].forEach(t => document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("active", t === tab));
+      document.getElementById("studentLoginForm").classList.toggle("hidden", tab !== "student");
+      document.getElementById("teacherLoginForm").classList.toggle("hidden", tab !== "teacher");
+      document.getElementById("registerForm").classList.toggle("hidden", tab !== "register");
+    }
+    function handleRegister(e) {
+      e.preventDefault();
+      const list = getStudents();
+      const s = {
+        id: "M-" + (101 + list.length),
+        name: document.getElementById("regName").value.trim(),
+        session: document.getElementById("regSession").value,
+        pass: document.getElementById("regPass").value,
+        juz: Math.max(0, Math.min(30, Number(document.getElementById("regJuz").value) || 0)),
+        lastPage: 1, points: 20
+      };
+      list.push(s); saveStudents(list); enterStudent(s);
+    }
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const key = document.getElementById("stuLoginId").value.trim().toLowerCase(), pass = document.getElementById("stuLoginPass").value;
+      const s = getStudents().find(x => (x.id.toLowerCase() === key || x.name.toLowerCase() === key) && x.pass === pass);
+      if (!s) { const m = document.getElementById("authMsg"); m.className = "msg err"; m.textContent = "بيانات الدخول غير صحيحة."; return; }
+      enterStudent(s);
+    }
+    function handleTeacherLogin(e) {
+      e.preventDefault();
+      if (document.getElementById("teacherPassInput").value.trim() !== ADMIN_PASS) {
+        const m = document.getElementById("authMsg"); m.className = "msg err"; m.textContent = "رمز الإدارة غير صحيح."; return;
+      }
+      enterTeacher(document.getElementById("teacherNameInput").value.trim());
+    }
+    function enterStudent(s) {
+      activeRole = "student"; currentStudent = s;
+      lsSet(K.role, "student"); lsSet(K.activeStu, s.id);
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("teacherHome").classList.add("hidden");
+      document.getElementById("fullViewSection").classList.add("hidden");
+      document.getElementById("sideRail").classList.remove("hidden");
+      document.getElementById("studentHome").classList.remove("hidden");
+      document.getElementById("studentNameDisplay").textContent = `${s.name} (${s.id})`;
+      document.getElementById("studentSessionDisplay").textContent = `• ${s.session}`;
+      document.getElementById("topWalletLabel").textContent = `نقاط: ${s.points}`;
+      const pct = Math.round((Math.max(0, Math.min(30, s.juz)) / 30) * 100);
+      document.getElementById("qProgressPct").textContent = `${pct}%`;
+      document.getElementById("qProgressFill").style.width = `${pct}%`;
+      document.getElementById("qProgressFill").style.background = "var(--burgundy)";
+    }
+    function enterTeacher(name) {
+      activeRole = "teacher"; activeTeacherName = name; currentStudent = null;
+      lsSet(K.role, "teacher"); lsSet(K.teacherName, name);
+      document.getElementById("authSection").classList.add("hidden");
+      document.getElementById("studentHome").classList.add("hidden");
+      document.getElementById("fullViewSection").classList.add("hidden");
+      document.getElementById("sideRail").classList.add("hidden");
+      document.getElementById("teacherHome").classList.remove("hidden");
+      document.getElementById("teacherWelcome").textContent = `لوحة المعلمة — ${name}`;
+    }
+    function logoutAll() {
+      stopQrScanner(); closeSettingsModal();
+      activeRole = null; currentStudent = null;
+      localStorage.removeItem(K.role); localStorage.removeItem(K.activeStu);
+      document.getElementById("teacherHome").classList.add("hidden");
+      document.getElementById("studentHome").classList.add("hidden");
+      document.getElementById("fullViewSection").classList.add("hidden");
+      document.getElementById("sideRail").classList.add("hidden");
+      document.getElementById("authSection").classList.remove("hidden");
+    }
+
+    const ALL_VIEWS = ["viewNews","viewShop","viewQuran","viewDhikr","viewTaat","viewBooks","viewQibla","viewChallenge","viewQr","viewTScan","viewTChallenge","viewTPlans","viewTRecite","viewTStudents"];
+    function hideAllViews() { ALL_VIEWS.forEach(id => document.getElementById(id).classList.add("hidden")); }
+    function backToStudentHome() { document.getElementById("fullViewSection").classList.add("hidden"); document.getElementById("studentHome").classList.remove("hidden"); }
+    function handleFullViewBack() {
+      stopQrScanner();
+      document.getElementById("fullViewSection").classList.add("hidden");
+      if (activeRole === "teacher") { activeRecitationStudentId = null; document.getElementById("teacherHome").classList.remove("hidden"); }
+      else document.getElementById("studentHome").classList.remove("hidden");
+    }
+    function openFullView(view) {
+      hideAllViews();
+      document.getElementById("studentHome").classList.add("hidden");
+      document.getElementById("teacherHome").classList.add("hidden");
+      document.getElementById("fullViewSection").classList.remove("hidden");
+      const titles = { news:"أخبار", shop:"قسم الإهداء والتقدير", quran:"قرآني — مصحف المدينة", dhikr:"الأذكار الكاملة", taat:"طاعاتك", books:"كتبي", qibla:"القبلة", challenge:"تحدّاني", qr:"رقمي وباركود الحضور" };
+      document.getElementById("fullViewTitle").textContent = titles[view] || "";
+      document.getElementById("view" + view[0].toUpperCase() + view.slice(1)).classList.remove("hidden");
+      if (view === "shop") renderShop();
+      if (view === "quran") {
+        document.getElementById("teacherBox").classList.toggle("hidden", activeRole !== "teacher");
+        initSurahIndex().then(() => loadMushafPage(activeRole === "teacher" && activeRecitationStudentId ? (getStudents().find(x => x.id === activeRecitationStudentId)?.lastPage || 1) : (currentStudent?.lastPage || 1)));
+      }
+      if (view === "dhikr") renderDhikrCategories();
+      if (view === "taat") renderTaat();
+      if (view === "books") renderBooks();
+      if (view === "challenge") switchChallengePath(1);
+      if (view === "qr") renderStudentQr();
+    }
+    function openTeacherView(view) {
+      hideAllViews();
+      document.getElementById("teacherHome").classList.add("hidden");
+      document.getElementById("fullViewSection").classList.remove("hidden");
+      const titles = { tScan:"الباركود والكاميرا", tChallenge:"أطلق تحدي", tPlans:"خطط الإجازة", tRecite:"تسميع", tStudents:"طالباتي" };
+      document.getElementById("fullViewTitle").textContent = titles[view] || "";
+      document.getElementById("view" + view[0].toUpperCase() + view.slice(1)).classList.remove("hidden");
+      if (view === "tScan") renderAttendanceLog();
+      if (view === "tChallenge") renderTeacherChallengePanel();
+      if (view === "tPlans") renderTeacherPlans();
+      if (view === "tStudents") renderTeacherStudents();
+    }
+
+    /* قرآني */
+    async function initSurahIndex() {
+      const sel = document.getElementById("surahSelect"); if (sel.options.length) return;
+      try {
+        const j = await (await fetch("https://api.alquran.cloud/v1/meta")).json();
+        sel.innerHTML = (j.data.surahs.references || []).map(s => `<option value="${s.number}">${s.number}. ${s.name}</option>`).join("");
+      } catch (_) {}
+    }
+    async function loadMushafPage(p) {
+      p = Math.max(1, Math.min(604, Number(p) || 1)); currentMushafPage = p;
+      document.getElementById("pageJumpInput").value = p;
+      document.getElementById("mushafPageBadge").textContent = `${p} / 604`;
+      const cache = lsGet(K.mushafCache, {});
+      let ayahs = cache[p];
+      if (!ayahs) {
+        document.getElementById("mushafStatus").textContent = "جاري تحميل الصفحة من المصحف...";
+        try {
+          const j = await (await fetch(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`)).json();
+          ayahs = j.data?.ayahs || []; cache[p] = ayahs; lsSet(K.mushafCache, cache);
+        } catch (_) { document.getElementById("mushafStatus").textContent = "لا يوجد اتصال لتحميل الصفحة."; return; }
+      }
+      document.getElementById("mushafStatus").textContent = "";
+      if (ayahs[0]) document.getElementById("mushafSurahTitle").textContent = `${ayahs[0].surah.name} • الجزء ${ayahs[0].juz}`;
+      const ownerId = (activeRole === "teacher" ? activeRecitationStudentId : currentStudent?.id) || "default";
+      const marks = (lsGet(K.marks, {})[ownerId]) || {};
+      let html = "", last = null;
+      ayahs.forEach(a => {
+        if (a.surah.number !== last) { last = a.surah.number; html += `<div class="surah-banner">${a.surah.name}</div>`; }
+        String(a.text || "").split(" ").filter(Boolean).forEach((w, wi) => {
+          const k = `${p}:${a.numberInSurah}:${wi}`, m = marks[k] || "";
+          const cls = ["q-word", m, m ? "show-err" : "", hideVerses ? "hide-verse" : ""].filter(Boolean).join(" ");
+          html += `<span class="${cls}" onclick="toggleWordMark('${k}')">${w}</span> `;
+        });
+        html += `<span class="ayah-num">${a.numberInSurah}</span> `;
+      });
+      document.getElementById("mushafContent").innerHTML = html;
+    }
+    function toggleWordMark(k) {
+      if (activeRole !== "teacher" || !activeRecitationStudentId) return;
+      const all = lsGet(K.marks, {});
+      if (!all[activeRecitationStudentId]) all[activeRecitationStudentId] = {};
+      if (selectedMark === "clear") delete all[activeRecitationStudentId][k];
+      else all[activeRecitationStudentId][k] = selectedMark;
+      lsSet(K.marks, all); loadMushafPage(currentMushafPage);
+    }
+    function selectMark(m, el) { selectedMark = m; document.querySelectorAll(".color-chip").forEach(c => c.classList.remove("selected")); el.classList.add("selected"); }
+    function jumpToSurah(n) { fetch(`https://api.alquran.cloud/v1/surah/${n}`).then(r => r.json()).then(j => { if (j.data?.ayahs?.[0]?.page) loadMushafPage(j.data.ayahs[0].page); }).catch(() => {}); }
+    function toggleNightMushaf() { nightMushaf = !nightMushaf; document.getElementById("mushafPage").classList.toggle("night", nightMushaf); }
+    function toggleHideVerses() { hideVerses = !hideVerses; loadMushafPage(currentMushafPage); }
+    function markQuranPageRead() {
+      if (activeRole !== "student" || !currentStudent) return;
+      adjustPoints(currentStudent.id, 10, "تم قراءة صفحة من القرآن");
+    }
+
+    /* السوق */
+    function renderShop() {
+      document.getElementById("shopBalanceText").textContent = currentStudent ? `رصيدك: ${currentStudent.points} نقطة` : "";
+      document.getElementById("shopGrid").innerHTML = SHOP_ITEMS.map(i => `
+        <div class="shop-item">
+          <div class="shop-thumb-wrap"><img src="${i.img}" alt="${i.title}" class="shop-thumb" onerror="this.style.display='none'" /></div>
+          <strong>${i.title}</strong>
+          <div style="font-weight:900; color:var(--burgundy);">${i.cost} نقطة</div>
+          <button type="button" class="btn btn-gold" onclick="buyShopItem('${i.id}')">استبدال</button>
+        </div>
+      `).join("");
+    }
+    function buyShopItem(id) {
+      const item = SHOP_ITEMS.find(x => x.id === id); if (!item || !currentStudent) return;
+      if (currentStudent.points < item.cost) { showToast("رصيد نقاطك غير كافٍ."); return; }
+      adjustPoints(currentStudent.id, -item.cost, `استبدال ${item.title}`);
+      renderShop();
+    }
+
+    /* الأذكار */
+    function renderDhikrCategories() {
+      activeDhikrCatId = null;
+      document.getElementById("dhikrReaderView").classList.add("hidden");
+      const wrap = document.getElementById("dhikrCategoriesView"); wrap.classList.remove("hidden");
+      const st = lsGet(K.dhikr, {});
+      wrap.innerHTML = DHIKR_CATS.map((c, i) => {
+        const done = c.items.filter((it, idx) => (st[`${c.id}:${idx}`] || 0) >= it.count).length;
+        return `<button type="button" class="dhikr-cat-btn" onclick="openDhikrCat('${c.id}')"><span>${i+1}. ${c.title}</span><span class="badge-tag">${done} / ${c.items.length}</span></button>`;
+      }).join("");
+    }
+    function openDhikrCat(id) { activeDhikrCatId = id; document.getElementById("dhikrCategoriesView").classList.add("hidden"); document.getElementById("dhikrReaderView").classList.remove("hidden"); renderDhikrCards(); }
+    function changeDhikrFontSize(d) { dhikrFontSize = Math.max(18, Math.min(34, dhikrFontSize + d)); document.documentElement.style.setProperty("--dhikr-font-size", `${dhikrFontSize}px`); }
+    function renderDhikrCards() {
+      const c = DHIKR_CATS.find(x => x.id === activeDhikrCatId); if (!c) return;
+      const st = lsGet(K.dhikr, {});
+      const done = c.items.filter((it, idx) => (st[`${c.id}:${idx}`] || 0) >= it.count).length;
+      document.getElementById("dhikrActiveTitle").textContent = c.title;
+      document.getElementById("dhikrCompletedBadge").textContent = `أتممت ${done} / ${c.items.length}`;
+      document.getElementById("dhikrCardsList").innerHTML = c.items.map((it, idx) => {
+        const key = `${c.id}:${idx}`, cur = st[key] || 0, isDone = cur >= it.count;
+        return `<div class="dhikr-card-item ${isDone ? "done" : ""}"><div style="display:flex; justify-content:space-between;"><span class="badge-tag">${idx+1}</span><span class="badge-tag">التكرار: ${it.count}</span></div><p class="dhikr-card-text">${it.text}</p><div style="text-align:center;"><button type="button" class="dhikr-count-btn ${isDone ? "done" : ""}" onclick="incDhikr('${c.id}', ${idx}, ${it.count})">${isDone ? "تم ✓" : `اضغط (${cur}/${it.count})`}</button></div></div>`;
+      }).join("");
+    }
+    function incDhikr(catId, idx, target) {
+      const st = lsGet(K.dhikr, {}), key = `${catId}:${idx}`;
+      st[key] = (st[key] || 0) >= target ? 0 : (st[key] || 0) + 1;
+      lsSet(K.dhikr, st);
+      const c = DHIKR_CATS.find(x => x.id === catId);
+      const allDone = c.items.every((it, i) => (st[`${catId}:${i}`] || 0) >= it.count);
+      const rewardKey = `reward:${catId}:${new Date().toISOString().slice(0,10)}:${currentStudent?.id}`;
+      if (allDone && currentStudent && !st[rewardKey]) {
+        st[rewardKey] = true; lsSet(K.dhikr, st);
+        adjustPoints(currentStudent.id, 10, `إتمام ${c.title}`);
+      }
+      renderDhikrCards();
+    }
+
+    /* طاعاتك وكتبي */
+    function renderTaat() {
+      const items = ["أذكار الصباح", "أذكار المساء", "استغفار", "ورد القرآن اليومي", "الصلاة على وقتها"];
+      const day = new Date().toISOString().slice(0,10), all = lsGet(K.taat, {}), map = (all[currentStudent.id] && all[currentStudent.id][day]) || {};
+      let ok = 0;
+      document.getElementById("taatList").innerHTML = items.map((lbl, i) => {
+        if (map[i] === "ok") ok++;
+        return `<div class="taat-item"><strong>${lbl}</strong><div class="actions-row"><button class="status-pill ${map[i]==="ok"?"ok-active":""}" onclick="setTaat(${i},'ok')">صح</button><button class="status-pill ${map[i]==="no"?"no-active":""}" onclick="setTaat(${i},'no')">غلط</button></div></div>`;
+      }).join("");
+      document.getElementById("taatSummary").textContent = `محصلة اليوم: ${ok} من ${items.length}`;
+    }
+    function setTaat(i, v) {
+      const day = new Date().toISOString().slice(0,10), all = lsGet(K.taat, {});
+      if (!all[currentStudent.id]) all[currentStudent.id] = {};
+      if (!all[currentStudent.id][day]) all[currentStudent.id][day] = {};
+      const prev = all[currentStudent.id][day][i];
+      all[currentStudent.id][day][i] = v; lsSet(K.taat, all);
+      if (prev !== v) {
+        if (v === "ok") adjustPoints(currentStudent.id, 5, "طاعة");
+        else if (prev === "ok") adjustPoints(currentStudent.id, -5, "تراجع عن طاعة");
+      }
+      renderTaat();
+    }
+    function renderBooks() {
+      document.getElementById("booksGrid").innerHTML = BOOKS_LIST.map(b => `<div class="book-card"><span class="badge-tag">${b.cat}</span><strong>${b.title}</strong><p class="subtitle">${b.summary}</p></div>`).join("");
+      document.getElementById("bookNotesInput").value = (lsGet(K.booksNotes, {})[currentStudent?.id || "g"]) || "";
+    }
+    function saveBookNotes() {
+      const all = lsGet(K.booksNotes, {}); all[currentStudent?.id || "g"] = document.getElementById("bookNotesInput").value;
+      lsSet(K.booksNotes, all); document.getElementById("bookNotesStatus").textContent = "تم الحفظ ✓";
+    }
+
+    /* تحدّاني: المسارات الثلاثة */
+    function switchChallengePath(n) {
+      [1,2,3].forEach(i => {
+        document.getElementById("pathBtn" + i).classList.toggle("active", i === n);
+        document.getElementById("challengePath" + i).classList.toggle("hidden", i !== n);
+      });
+      if (n === 1) renderChallengePath1();
+      if (n === 2) renderFriendChallenges();
+      if (n === 3) renderIjazaPath();
+    }
+
+    function renderChallengePath1() {
+      const box = document.getElementById("challengePath1");
+      const ch = lsGet(K.activeCh, null);
+      if (!ch || !currentStudent) { box.innerHTML = "<p>لا يوجد تحدٍ متاح حالياً.</p>"; return; }
+      const respAll = lsGet(K.chResp, {});
+      const myResp = (respAll[ch.id] || []).find(r => r.stuId === currentStudent.id);
+      if (!myResp) {
+        box.innerHTML = `
+          <h3 class="panel-title">تحدي المعلمة: ${ch.title}</h3>
+          <p class="subtitle">وقت فتح الأسئلة: من ${ch.startTime} إلى ${ch.endTime}</p>
+          <div class="actions-row" style="margin-top:12px;">
+            <button type="button" class="btn-ok" style="width:auto; padding:10px 22px; border-radius:11px;" onclick="respondChallenge('accept')">قبول التحدي</button>
+            <button type="button" class="btn-no" style="width:auto; padding:10px 22px; border-radius:11px;" onclick="document.getElementById('rejectReasonWrap').classList.remove('hidden')">رفض التحدي</button>
+          </div>
+          <div id="rejectReasonWrap" class="hidden" style="margin-top:12px;">
+            <div class="field"><label>سبب الرفض (إلزامي لإتمام الرفض)</label><textarea id="rejectReasonTxt" rows="2" placeholder="اكتبي سبب الرفض..."></textarea></div>
+            <button type="button" class="btn-no" style="width:auto; padding:8px 16px; border-radius:10px;" onclick="respondChallenge('reject')">إرسال الرفض للمعلمة</button>
+          </div>
+        `;
+        return;
+      }
+      if (myResp.status === "reject") {
+        box.innerHTML = `<p><strong>قمتِ برفض تحدي (${ch.title})</strong><br/>السبب: ${myResp.reason}</p>`;
+        return;
+      }
+      const subs = lsGet(K.chSubs, {})[ch.id] || [];
+      const mySub = subs.find(s => s.stuId === currentStudent.id);
+      if (mySub) {
+        box.innerHTML = `<h3 class="panel-title">أتممتِ تحدي: ${ch.title}</h3><p>نسبة إنجازك: <strong>${mySub.pct}%</strong> • وقت الإرسال: ${mySub.time}</p>`;
+        return;
+      }
+      const now = new Date(), hm = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+      if (hm > ch.endTime) {
+        box.innerHTML = `<div style="padding:14px; background:var(--no-soft); color:var(--no-text); border-radius:12px; font-weight:800;">عذراً انتهى وقت التقديم (${ch.endTime})</div>`;
+        return;
+      }
+      box.innerHTML = `
+        <h3 class="panel-title">أسئلة تحدي: ${ch.title}</h3>
+        ${ch.questions.map((q, i) => `
+          <div class="panel-box"><strong>${i+1}. ${q}</strong>
+            <div class="actions-row" style="margin-top:8px;">
+              <label><input type="radio" name="chq_${i}" value="yes" checked /> نعم</label>
+              <label><input type="radio" name="chq_${i}" value="no" /> لا</label>
+            </div>
+          </div>
+        `).join("")}
+        <button type="button" class="btn-primary" onclick="submitChallengeAnswers()">إرسال الإجابات (+10 نقاط)</button>
+      `;
+    }
+    function respondChallenge(status) {
+      const ch = lsGet(K.activeCh, null); if (!ch || !currentStudent) return;
+      let reason = "";
+      if (status === "reject") {
+        reason = (document.getElementById("rejectReasonTxt")?.value || "").trim();
+        if (!reason) { showToast("يرجى كتابة سبب الرفض أو يبقى التحدي معلقاً."); return; }
+      }
+      const all = lsGet(K.chResp, {});
+      if (!all[ch.id]) all[ch.id] = [];
+      all[ch.id].push({ stuId: currentStudent.id, name: currentStudent.name, session: currentStudent.session, status, reason, time: new Date().toLocaleString("ar-SY") });
+      lsSet(K.chResp, all);
+      showToast(status === "accept" ? "تم قبول التحدي!" : "تم إرسال سبب الرفض للمعلمة.");
+      renderChallengePath1();
+    }
+    function submitChallengeAnswers() {
+      const ch = lsGet(K.activeCh, null); if (!ch || !currentStudent) return;
+      let yesCount = 0;
+      ch.questions.forEach((_, i) => { if (document.querySelector(`input[name="chq_${i}"]:checked`)?.value === "yes") yesCount++; });
+      const pct = Math.round((yesCount / ch.questions.length) * 100);
+      const all = lsGet(K.chSubs, {});
+      if (!all[ch.id]) all[ch.id] = [];
+      all[ch.id].push({ stuId: currentStudent.id, name: currentStudent.name, session: currentStudent.session, pct, ts: Date.now(), time: new Date().toLocaleTimeString("ar-SY", { hour:"2-digit", minute:"2-digit" }) });
+      lsSet(K.chSubs, all);
+      adjustPoints(currentStudent.id, 10, `مشاركة في تحدي ${ch.title}`);
+      renderChallengePath1();
+    }
+
+    function createFriendChallenge() {
+      const title = document.getElementById("friendChTitle").value.trim(), q = document.getElementById("friendChQ").value.trim();
+      if (!title || !q) return;
+      const list = lsGet(K.friendCh, []);
+      list.unshift({ id: "fc-" + Date.now(), title, q, by: currentStudent?.name || "", replies: [] });
+      lsSet(K.friendCh, list);
+      document.getElementById("friendChTitle").value = ""; document.getElementById("friendChQ").value = "";
+      renderFriendChallenges();
+    }
+    function renderFriendChallenges() {
+      const list = lsGet(K.friendCh, []);
+      document.getElementById("friendChList").innerHTML = list.length ? list.map(fc => `
+        <div class="panel-box"><strong>${fc.title}</strong> — <span class="subtitle">${fc.q}</span>
+          <div class="actions-row" style="margin-top:8px;">
+            <button type="button" class="status-pill ok-active" onclick="replyFriendCh('${fc.id}','نعم')">نعم</button>
+            <button type="button" class="status-pill no-active" onclick="replyFriendCh('${fc.id}','لا')">لا</button>
+            <span class="badge-tag">مشاركات: ${fc.replies.length}</span>
+          </div>
+        </div>
+      `).join("") : "<p class='subtitle'>لا توجد تحديات بين الصديقات بعد.</p>";
+    }
+    function replyFriendCh(id, ans) {
+      const list = lsGet(K.friendCh, []), fc = list.find(x => x.id === id);
+      if (!fc || !currentStudent) return;
+      fc.replies.push({ name: currentStudent.name, ans, time: new Date().toLocaleTimeString("ar-SY") });
+      lsSet(K.friendCh, list);
+      showToast(`تم تسجيل (${ans}) وإرسالها للمعلمة.`);
+      renderFriendChallenges();
+    }
+
+    function renderIjazaPath() {
+      const box = document.getElementById("challengePath3");
+      const plans = lsGet(K.plans, {}), myPlan = plans[currentStudent?.id];
+      const quote = MOTIVATION_QUOTES[new Date().getDate() % MOTIVATION_QUOTES.length];
+      if (!myPlan) {
+        box.innerHTML = `
+          <div class="verse-ribbon" style="margin-bottom:12px;">✦ ${quote} ✦</div>
+          <div class="field"><label>وضعك الحالي:</label><select id="ijStatus"><option>طالبة</option><option>أعمل</option><option>متفرغة</option></select></div>
+          <div class="field"><label>كم جزءاً تحفظين الآن؟ (0 إلى 30)</label><input type="number" id="ijJuz" min="0" max="30" value="${currentStudent?.juz || 0}" /></div>
+          <div class="field"><label>كم يوم عذر لديكِ شهرياً؟</label><input type="number" id="ijExcuse" min="0" max="15" value="6" /></div>
+          <div class="field"><label>قدرتك اليومية بالحفظ (0.5 إلى 10 صفحات)</label><input type="number" id="ijPages" min="0.5" max="10" step="0.5" value="1" /></div>
+          <button type="button" class="btn-primary" onclick="saveIjazaPlan()">إنشاء خطة الإجازة</button>
+        `;
+        return;
+      }
+      box.innerHTML = `
+        <div class="verse-ribbon" style="margin-bottom:10px;">✦ ${quote} ✦</div>
+        <p style="font-weight:900; color:var(--burgundy-dark); font-size:16px;">تحتاجين ${myPlan.totalDays} يوماً (محسوبة مع أيام العذر) لحفظ الكتاب الكريم.</p>
+        <p class="subtitle">لا تنسي مع كل يوم أن تشطبي يوماً من الأيام التي تقربك للحلم (${myPlan.doneDays.length} / ${myPlan.totalDays})</p>
+        <div class="days-grid">
+          ${Array.from({ length: Math.min(myPlan.totalDays, 120) }, (_, i) => {
+            const done = myPlan.doneDays.includes(i);
+            return `<div class="day-box ${done ? "done" : ""}" onclick="toggleIjazaDay(${i})">${i+1}</div>`;
+          }).join("")}
+        </div>
+        <button type="button" class="btn-outline" style="margin-top:12px;" onclick="resetIjazaPlan()">تعديل الخطة</button>
+      `;
+    }
+    function saveIjazaPlan() {
+      const juz = Math.max(0, Math.min(30, Number(document.getElementById("ijJuz").value) || 0));
+      const excuse = Math.max(0, Number(document.getElementById("ijExcuse").value) || 0);
+      const pagesPerDay = Math.max(0.5, Number(document.getElementById("ijPages").value) || 1);
+      const remainingPages = (30 - juz) * 20;
+      const studyDays = Math.ceil(remainingPages / pagesPerDay);
+      const totalDays = studyDays + Math.ceil((studyDays / 24) * excuse);
+      const plans = lsGet(K.plans, {});
+      plans[currentStudent.id] = { name: currentStudent.name, status: document.getElementById("ijStatus").value, juz, excuse, pagesPerDay, totalDays, doneDays: [] };
+      lsSet(K.plans, plans); renderIjazaPath();
+    }
+    function toggleIjazaDay(i) {
+      const plans = lsGet(K.plans, {}), p = plans[currentStudent.id]; if (!p) return;
+      if (p.doneDays.includes(i)) p.doneDays = p.doneDays.filter(x => x !== i);
+      else p.doneDays.push(i);
+      lsSet(K.plans, plans); renderIjazaPath();
+    }
+    function resetIjazaPlan() { const plans = lsGet(K.plans, {}); delete plans[currentStudent.id]; lsSet(K.plans, plans); renderIjazaPath(); }
+
+    /* باركود الطالبة (يُنشئ كود QR حقيقي للتصوير لكل طالبة) */
+    function renderStudentQr() {
+      if (!currentStudent) return;
+      const payload = `AMAL|${currentStudent.id}`, box = document.getElementById("studentQrBox"); box.innerHTML = "";
+      if (typeof QRCode !== "undefined") {
+        new QRCode(box, { text: payload, width: 190, height: 190, colorDark: "#430f20", colorLight: "#ffffff" });
+      } else {
+        const img = document.createElement("img");
+        img.alt = `QR ${currentStudent.id}`;
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&color=430f20&data=${encodeURIComponent(payload)}`;
+        img.onerror = () => {
+          box.innerHTML = `<div style="padding:14px; border:2px dashed var(--burgundy); font-weight:900;">${payload}</div>`;
+        };
+        box.appendChild(img);
+      }
+      document.getElementById("studentQrText").textContent = `رقمك: ${currentStudent.id}`;
+      const rec = (lsGet(K.attendance, {})[new Date().toISOString().slice(0,10)] || {})[currentStudent.id];
+      document.getElementById("studentAttendanceStatus").textContent = rec ? `حالة اليوم: ${rec.status === "present" ? "حاضرة" : "غائبة"} (${rec.time})` : "بانتظار تسجيل الحضور";
+    }
+
+    /* شاشات المعلمة */
+    function handleScannedCode(raw) {
+      const code = String(raw || "").trim().toUpperCase().split("|").pop();
+      const s = getStudents().find(x => x.id.toUpperCase() === code);
+      if (!s) { showToast(`رمز غير معروف: ${code}`); return; }
+      const day = new Date().toISOString().slice(0,10), all = lsGet(K.attendance, {});
+      if (!all[day]) all[day] = {};
+      all[day][s.id] = { status: "present", name: s.name, session: s.session, date: day, time: new Date().toLocaleTimeString("ar-SY", { hour:"2-digit", minute:"2-digit" }) };
+      lsSet(K.attendance, all);
+      adjustPoints(s.id, 10, `حضور ${s.name}`);
+      document.getElementById("manualQrCode").value = "";
+      renderAttendanceLog();
+    }
+    function finalizeSessionAbsence() {
+      const day = new Date().toISOString().slice(0,10), all = lsGet(K.attendance, {});
+      if (!all[day]) all[day] = {};
+      getStudents().forEach(s => {
+        if (!all[day][s.id]) {
+          all[day][s.id] = { status: "absent", name: s.name, session: s.session, date: day, time: new Date().toLocaleTimeString("ar-SY", { hour:"2-digit", minute:"2-digit" }) };
+          adjustPoints(s.id, -10, `غياب ${s.name}`);
+        }
+      });
+      lsSet(K.attendance, all); renderAttendanceLog();
+    }
+    function renderAttendanceLog() {
+      const day = new Date().toISOString().slice(0,10), map = lsGet(K.attendance, {})[day] || {};
+      const rows = Object.values(map);
+      document.getElementById("attendanceLog").innerHTML = rows.length ? `<table class="data-table"><tr><th>الاسم</th><th>الجلسة</th><th>الحالة</th><th>الوقت</th></tr>${rows.map(r => `<tr><td>${r.name}</td><td>${r.session}</td><td>${r.status==="present"?"حاضرة":"غائبة"}</td><td>${r.time}</td></tr>`).join("")}</table>` : "<p class='subtitle'>لا توجد سجلات حضور اليوم بعد.</p>";
+    }
+    async function startQrScanner() {
+      try {
+        const video = document.getElementById("qrVideo");
+        qrStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+        video.srcObject = qrStream; video.classList.remove("hidden"); await video.play();
+        if ("BarcodeDetector" in window) {
+          const det = new BarcodeDetector({ formats: ["qr_code"] });
+          scanTimer = setInterval(async () => {
+            try { const c = await det.detect(video); if (c[0]?.rawValue) { stopQrScanner(); handleScannedCode(c[0].rawValue); } } catch (_) {}
+          }, 500);
+        }
+      } catch (_) { showToast("تعذر فتح الكاميرا."); }
+    }
+    function stopQrScanner() {
+      if (scanTimer) { clearInterval(scanTimer); scanTimer = null; }
+      if (qrStream) { qrStream.getTracks().forEach(t => t.stop()); qrStream = null; }
+      document.getElementById("qrVideo")?.classList.add("hidden");
+    }
+
+    function launchTeacherChallenge() {
+      const title = document.getElementById("tNewChTitle").value.trim();
+      const qs = document.getElementById("tNewChQs").value.split("\n").map(x => x.trim()).filter(Boolean);
+      if (!title || !qs.length) { showToast("أدخلي عنوان التحدي والأسئلة."); return; }
+      const old = lsGet(K.activeCh, null);
+      if (old) {
+        const arch = lsGet(K.chArchive, []);
+        arch.unshift({ ...old, results: lsGet(K.chSubs, {})[old.id] || [] });
+        lsSet(K.chArchive, arch);
+      }
+      lsSet(K.activeCh, { id: "ch-" + Date.now(), title, questions: qs, startTime: document.getElementById("tNewChStart").value, endTime: document.getElementById("tNewChEnd").value, createdAt: new Date().toLocaleString("ar-SY") });
+      document.getElementById("tNewChTitle").value = ""; document.getElementById("tNewChQs").value = "";
+      showToast("تم إطلاق التحدي ونقل القديم للأرشيف.");
+      renderTeacherChallengePanel();
+    }
+    function renderTeacherChallengePanel() {
+      const ch = lsGet(K.activeCh, null);
+      const subs = ch ? [...(lsGet(K.chSubs, {})[ch.id] || [])].sort((a,b) => b.pct - a.pct || a.ts - b.ts) : [];
+      document.getElementById("tActiveChResults").innerHTML = subs.length ? `<table class="data-table"><tr><th>المرتبة</th><th>الطالبة</th><th>الجلسة</th><th>النسبة</th><th>الوقت</th></tr>${subs.map((r,i) => `<tr><td>${i+1}</td><td>${r.name}</td><td>${r.session}</td><td>${r.pct}%</td><td>${r.time}</td></tr>`).join("")}</table>` : "<p class='subtitle'>لا توجد مشاركات بعد.</p>";
+      const resps = ch ? (lsGet(K.chResp, {})[ch.id] || []) : [];
+      document.getElementById("tChResponses").innerHTML = resps.length ? resps.map(r => `<div class="taat-item"><span><strong>${r.name}</strong> (${r.session}) — ${r.status==="accept"?"قبلت":"رفضت"} ${r.reason ? `| السبب: ${r.reason}` : ""}</span><span class="badge-tag">${r.time}</span></div>`).join("") : "<p class='subtitle'>لا توجد ردود بعد.</p>";
+      const arch = lsGet(K.chArchive, []);
+      document.getElementById("tChArchive").innerHTML = arch.length ? arch.map(a => `<div class="panel-box"><strong>${a.title}</strong> (${a.results.length} مشاركة)</div>`).join("") : "<p class='subtitle'>الأرشيف فارغ.</p>";
+    }
+
+    function renderTeacherPlans() {
+      const plans = Object.values(lsGet(K.plans, {}));
+      document.getElementById("tPlansList").innerHTML = plans.length ? plans.map(p => `<div class="taat-item"><strong>${p.name}</strong><span>${p.status} • ${p.doneDays.length}/${p.totalDays} يوم</span></div>`).join("") : "<p class='subtitle'>لا توجد خطط إجازة مسجلة بعد.</p>";
+    }
+
+    function startTeacherRecitation() {
+      const stuCode = document.getElementById("recStudentCode").value.trim().toUpperCase();
+      const s = getStudents().find(x => x.id.toUpperCase() === stuCode);
+      if (!s) { showToast("رقم الطالبة غير موجود."); return; }
+      activeRecitationTeacherCode = document.getElementById("recTeacherCode").value.trim() || "T-01";
+      activeRecitationStudentId = s.id;
+      openFullView("quran");
+      document.getElementById("fullViewTitle").textContent = `تسميع: ${s.name} (${s.id})`;
+    }
+    function completeRecitationSession() {
+      if (!activeRecitationStudentId) return;
+      const grade = document.getElementById("recitationGradeSelect").value;
+      const list = getStudents(), s = list.find(x => x.id === activeRecitationStudentId);
+      if (!s) return;
+      const juzNum = Math.min(30, Math.max(1, Math.ceil(currentMushafPage / 20)));
+      s.lastPage = Math.min(604, currentMushafPage + 1);
+      s.juz = Math.max(s.juz, juzNum);
+      saveStudents(list);
+      const recs = lsGet(K.recitations, {});
+      if (!recs[s.id]) recs[s.id] = [];
+      recs[s.id].unshift({ teacherCode: activeRecitationTeacherCode, teacherName: activeTeacherName, page: currentMushafPage, juz: juzNum, grade, time: new Date().toLocaleString("ar-SY") });
+      lsSet(K.recitations, recs);
+      if (["جيد جداً", "ممتاز", "احترافي"].includes(grade)) adjustPoints(s.id, 20, `تسميع ${grade}`);
+      else showToast(`تم حفظ التسميع (${grade})`);
+    }
+
+    function renderTeacherStudents() {
+      const list = getStudents();
+      document.getElementById("tStudentsList").innerHTML = list.length
+        ? list.map(s => `
+            <div class="taat-item">
+              <span><strong>${s.name}</strong> (${s.id}) • ${s.session}</span>
+              <div class="actions-row">
+                <button class="btn-outline" onclick="openStudentDetail('${s.id}')">السجل وخريطة المصحف</button>
+                <button class="status-pill no-active" onclick="deleteStudent('${s.id}')">حذف</button>
+              </div>
+            </div>
+          `).join("")
+        : "<p class='subtitle'>لا توجد طالبات مسجلات بعد.</p>";
+    }
+    function deleteStudent(id) {
+      const list = getStudents().filter(s => s.id !== id);
+      saveStudents(list);
+      const recs = lsGet(K.recitations, {}); delete recs[id]; lsSet(K.recitations, recs);
+      const marks = lsGet(K.marks, {}); delete marks[id]; lsSet(K.marks, marks);
+      document.getElementById("tStudentDetail").classList.add("hidden");
+      renderTeacherStudents();
+      showToast("تم حذف الطالبة.");
+    }
+    function openStudentDetail(id) {
+      const s = getStudents().find(x => x.id === id); if (!s) return;
+      const recs = lsGet(K.recitations, {})[id] || [];
+      const box = document.getElementById("tStudentDetail"); box.classList.remove("hidden");
+      box.innerHTML = `
+        <h3 class="panel-title">سجل الطالبة: ${s.name}</h3>
+        <div class="juz-map-grid">
+          ${Array.from({ length: 30 }, (_, i) => {
+            const j = i + 1, jRec = recs.find(r => r.juz === j);
+            const cls = jRec ? (jRec.grade === "ضعيف" ? "weak" : "done") : "";
+            return `<div class="juz-box ${cls}" onclick="alert('${jRec ? `الجزء ${j}: ${jRec.grade} — ${jRec.time}` : `الجزء ${j}: لم يُسمَّع بعد`}')">${j}</div>`;
+          }).join("")}
+        </div>
+        <div style="margin-top:12px;">${recs.map(r => `<div class="taat-item"><span>صفحة ${r.page} (جزء ${r.juz}) • ${r.grade}</span><span class="badge-tag">${r.teacherCode} • ${r.time}</span></div>`).join("")}</div>
+      `;
+    }
+
+    /* خدمة العملاء */
+    function openSupportModal() { renderChat(); document.getElementById("supportModal").classList.remove("hidden"); }
+    function renderChat() {
+      const msgs = lsGet(K.chat, {})[currentStudent?.id || "g"] || [];
+      document.getElementById("chatMessages").innerHTML = msgs.map(m => `<div style="padding:7px 11px; border-radius:10px; max-width:82%; background:${m.from==="user"?"var(--burgundy)":"var(--ivory)"}; color:${m.from==="user"?"#fff":"var(--text)"}; align-self:${m.from==="user"?"flex-start":"flex-end"};">${m.text}</div>`).join("");
+    }
+    function sendChatMessage(e) {
+      e.preventDefault();
+      const inp = document.getElementById("chatInput"), txt = inp.value.trim(); if (!txt) return;
+      const all = lsGet(K.chat, {}), k = currentStudent?.id || "g";
+      if (!all[k]) all[k] = [];
+      all[k].push({ from:"user", text:txt }, { from:"bot", text:"تم استلام رسالتك، شكراً لتواصلك مع آمال." });
+      lsSet(K.chat, all); inp.value = ""; renderChat();
+    }
+
+    (function init() {
+      ensureDefaultChallenge();
+      checkPrayers();
+      setInterval(checkPrayers, 30000);
+      const role = lsGet(K.role, null);
+      if (role === "teacher") { enterTeacher(lsGet(K.teacherName, "المعلمة")); return; }
+      const sid = lsGet(K.activeStu, null);
+      if (role === "student" && sid) {
+        const s = getStudents().find(x => x.id === sid);
+        if (s) { enterStudent(s); return; }
+      }
+      document.getElementById("authSection").classList.remove("hidden");
+    })();
+  </script>
+</body>
+</html>

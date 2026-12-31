@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#6b1d36" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>إدارة آمال — جامع الحسن</title>
+  <style>
+    :root {
+      --burgundy: #6b1d36;
+      --burgundy-dark: #430f20;
+      --tutti-soft: #ead4dc;
+      --ivory: #f6efe4;
+      --ivory-card: #fbf4e9;
+      --gold: #c59b38;
+      --gold-bright: #e4c26a;
+      --gold-soft: #f3e4c3;
+      --olive: #4a5a3a;
+      --text: #27151c;
+      --muted: #5d4950;
+      --border: #d4bc9d;
+      --ok-soft: #e4f3ec;
+      --ok-text: #1c6343;
+      --no-soft: #f9e4e6;
+      --no-text: #8d2431;
+      --info-text: #0d47a1;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { width: 100%; overflow-x: hidden; margin: 0; }
+    body {
+      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(197,155,56,0.18), transparent 36%),
+        radial-gradient(circle at 86% 86%, rgba(107,29,54,0.14), transparent 42%),
+        linear-gradient(180deg, #f8f1e6 0%, #eadbc6 100%);
+      color: var(--text);
+      min-height: 100vh;
+      font-size: 15px;
+      line-height: 1.55;
+      padding-bottom: 56px;
+      position: relative;
+    }
+    .arch-backdrop {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; opacity: 0.14;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='240' viewBox='0 0 360 240'%3E%3Cpath d='M20 240 V120 Q20 42 100 28 Q180 42 180 120 V240' fill='none' stroke='%236b1d36' stroke-width='1.5'/%3E%3Cpath d='M180 240 V120 Q180 42 260 28 Q340 42 340 120 V240' fill='none' stroke='%23c59b38' stroke-width='1.5'/%3E%3Ccircle cx='100' cy='58' r='10' fill='none' stroke='%234a5a3a' stroke-width='1.1'/%3E%3Ccircle cx='260' cy='58' r='10' fill='none' stroke='%234a5a3a' stroke-width='1.1'/%3E%3C/svg%3E");
+      background-size: 360px 240px;
+    }
+    .heritage-header {
+      position: sticky; top: 0; z-index: 40;
+      background: linear-gradient(180deg, rgba(248,239,226,0.98), rgba(236,219,198,0.98));
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 8px 24px rgba(67,15,32,0.12);
+      padding: 10px 14px;
+    }
+    .header-topbar { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand-lockup { display: inline-flex; align-items: center; gap: 8px; }
+    .brand-logo-sm { width: 42px; height: 42px; border-radius: 12px; object-fit: contain; border: 1.5px solid var(--gold); background: #fffaf3; padding: 2px; }
+    .logo-badge { padding: 4px 14px; border-radius: 999px; background: linear-gradient(180deg, var(--burgundy), var(--burgundy-dark)); color: #ffe9b3; border: 1.5px solid var(--gold); font-size: 14px; font-weight: 900; }
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .pill-btn { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--burgundy); background: #fffaf3; color: var(--burgundy-dark); font-family: inherit; font-size: 12.5px; font-weight: 900; cursor: pointer; white-space: nowrap; }
+    .pill-btn.gold { background: linear-gradient(180deg, #faeac6, #e6c88a); }
+    .pill-btn.danger { background: var(--no-soft); color: var(--no-text); border-color: var(--no-text); }
+
+    .container { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 14px 14px 28px; }
+    .card { background: rgba(251,244,233,0.97); border: 1.5px solid var(--border); border-radius: 20px; padding: 18px; margin-bottom: 14px; box-shadow: 0 10px 24px rgba(67,15,32,0.08); }
+    .brand-title { margin: 0; color: var(--burgundy-dark); font-size: 22px; font-weight: 900; }
+    .subtitle { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+    .auth-logo { width: 118px; height: 118px; object-fit: contain; border-radius: 24px; border: 2.5px solid var(--gold); background: #fffaf3; padding: 8px; margin: 0 auto 12px; display: block; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 13.5px; font-weight: 800; margin-bottom: 5px; color: var(--burgundy); }
+    .field input, .field select, .field textarea { width: 100%; padding: 10px 12px; border-radius: 11px; border: 1.5px solid var(--border); background: #fff; font-family: inherit; font-size: 14px; }
+    .btn { width: 100%; padding: 11px 14px; border-radius: 12px; border: none; font-family: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .btn-primary { background: var(--burgundy); color: #fff; }
+    .btn-gold { background: var(--gold); color: var(--burgundy-dark); }
+    .btn-outline { background: #fff; border: 1.5px solid var(--burgundy); color: var(--burgundy); padding: 7px 12px; font-size: 12.5px; border-radius: 10px; cursor: pointer; font-family: inherit; font-weight: 800; }
+    .btn-danger-sm { background: var(--no-soft); border: 1.5px solid var(--no-text); color: var(--no-text); padding: 5px 10px; font-size: 12px; border-radius: 9px; cursor: pointer; font-family: inherit; font-weight: 800; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-card { background: linear-gradient(180deg, #fffdf8, #f3e4ce); border: 1.5px solid var(--gold); border-radius: 16px; padding: 12px; text-align: center; }
+    .kpi-card strong { display: block; font-size: 22px; color: var(--burgundy-dark); font-weight: 900; }
+    .kpi-card span { font-size: 12.5px; color: var(--muted); font-weight: 800; }
+
+    .admin-tiles-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .heritage-tile {
+      position: relative;
+      background: linear-gradient(180deg, rgba(255,251,244,0.97) 0%, rgba(242,226,204,0.97) 100%);
+      border: 1.5px solid #c3a176; border-radius: 20px; padding: 14px 10px;
+      cursor: pointer; font-family: inherit;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
+      min-height: 152px; box-shadow: inset 0 0 0 2px rgba(255,253,249,0.92), 0 8px 18px rgba(67,15,32,0.09);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .heritage-tile:hover, .heritage-tile.active { transform: translateY(-3px); border-color: var(--burgundy); outline: 2px solid var(--gold); }
+    .tile-circle-wrap { width: 74px; height: 74px; border-radius: 50%; padding: 3px; background: linear-gradient(145deg, var(--gold-bright), var(--gold) 45%, var(--burgundy-dark)); display: grid; place-items: center; }
+    .tile-circle-inner { width: 100%; height: 100%; border-radius: 50%; background: radial-gradient(circle at 30% 22%, #fffdf8 0%, #f1e1c8 72%, #e4cfa9 100%); display: grid; place-items: center; font-size: 26px; }
+    .tile-label { font-size: 14px; font-weight: 900; color: var(--burgundy-dark); text-align: center; }
+
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+    .toolbar input, .toolbar select { padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; font-family: inherit; font-size: 13.5px; }
+
+    .table-wrap { width: 100%; overflow-x: auto; background: #fff; border-radius: 14px; border: 1px solid var(--border); }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 780px; }
+    table.data-table th, table.data-table td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+    table.data-table th { background: var(--tutti-soft); color: var(--burgundy-dark); font-weight: 900; }
+    .link-btn { background: none; border: none; padding: 0; font-family: inherit; font-size: inherit; font-weight: 900; color: var(--burgundy); text-decoration: underline; cursor: pointer; }
+    .link-btn.muted { color: var(--muted); text-decoration: none; cursor: default; }
+    .badge-tag { display: inline-block; padding: 2px 9px; border-radius: 999px; background: var(--gold-soft); color: var(--burgundy-dark); font-size: 11.5px; font-weight: 800; }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(39,21,28,0.58); z-index: 60; display: flex; align-items: center; justify-content: center; padding: 12px; }
+    .modal-card { width: 100%; max-width: 680px; max-height: 90vh; overflow-y: auto; background: var(--ivory-card); border: 2px solid var(--gold); border-radius: 22px; padding: 18px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 2px solid var(--gold-soft); }
+    .chart-box { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; }
+    .chart-legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; font-weight: 800; margin-top: 8px; }
+    .charts-cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .toast-banner { position: fixed; bottom: 48px; inset-inline-start: 14px; z-index: 80; background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy)); color: #fff6e4; border: 2px solid var(--gold); border-radius: 14px; padding: 10px 14px; font-weight: 800; font-size: 13px; }
+    .muezzin-footer { position: fixed; bottom: 0; left: 0; right: 0; z-index: 35; background: linear-gradient(90deg, var(--burgundy-dark), var(--burgundy), var(--burgundy-dark)); color: #fff6e4; border-top: 2px solid var(--gold); padding: 7px 16px; display: flex; justify-content: space-between; font-size: 12px; font-weight: 800; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .admin-tiles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .admin-tiles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+      .heritage-tile { min-height: 126px; padding: 10px 6px; }
+      .tile-circle-wrap { width: 58px; height: 58px; }
+      .tile-label { font-size: 12.5px; }
+      .charts-cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="arch-backdrop" aria-hidden="true"></div>
+
+  <header class="heritage-header">
+    <div class="header-topbar">
+      <div class="brand-lockup">
+        <img src="icon-192.png" alt="شعار إدارة آمال" class="brand-logo-sm" onerror="this.style.display='none'" />
+        <span class="logo-badge">إدارة آمال • جامع الحسن</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="pill-btn gold" onclick="exportBackup()">تصدير بيانات (JSON)</button>
+        <label class="pill-btn" style="cursor:pointer;">
+          استيراد بيانات
+          <input type="file" accept=".json" class="hidden" onchange="importBackup(event)" />
+        </label>
+        <button type="button" id="logoutBtn" class="pill-btn hidden" onclick="logoutDirector()">خروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- دخول المديرة -->
+    <section id="directorAuth" class="card" style="max-width:460px; margin:24px auto;">
+      <img src="icon-192.png" alt="شعار إدارة آمال" class="auth-logo" onerror="this.style.display='none'" />
+      <h1 class="brand-title" style="text-align:center;">إدارة آمال</h1>
+      <p class="subtitle" style="text-align:center;">لوحة إشراف مديرة جامع الحسن</p>
+      <form onsubmit="loginDirector(event)" style="margin-top:14px;">
+        <div class="field"><label>اسم المديرة</label><input type="text" id="dirName" value="مديرة جامع الحسن" required /></div>
+        <div class="field"><label>رمز الإدارة</label><input type="password" id="dirPass" required /></div>
+        <button class="btn btn-primary" type="submit">دخول إدارة آمال</button>
+      </form>
+      <div id="dirErr" class="subtitle" style="color:var(--no-text); font-weight:800; margin-top:8px;"></div>
+    </section>
+
+    <!-- لوحة المديرة -->
+    <section id="directorPanel" class="hidden">
+      <div class="kpi-grid" id="kpiGrid"></div>
+
+      <div class="admin-tiles-grid">
+        <button type="button" class="heritage-tile active" id="tile-students" onclick="switchAdminTab('students')">
+          <div class="tile-circle-wrap"><div class="tile-circle-inner">📋</div></div>
+          <div class="tile-label">جدول الطالبات</div>
+        </button>
+        <button type="button" class="heritage-tile" id="tile-news" onclick="switchAdminTab('news')">
+          <div class="tile-circle-wrap"><div class="tile-circle-inner">📰</div></div>
+          <div class="tile-label">إضافة خبر</div>
+        </button>
+        <button type="button" class="heritage-tile" id="tile-shop" onclick="switchAdminTab('shop')">
+          <div class="tile-circle-wrap"><div class="tile-circle-inner">🎁</div></div>
+          <div class="tile-label">إضافة منتج</div>
+        </button>
+        <button type="button" class="heritage-tile" id="tile-challenge" onclick="switchAdminTab('challenge')">
+          <div class="tile-circle-wrap"><div class="tile-circle-inner">🏆</div></div>
+          <div class="tile-label">إضافة تحدٍ</div>
+        </button>
+        <button type="button" class="heritage-tile" id="tile-books" onclick="switchAdminTab('books')">
+          <div class="tile-circle-wrap"><div class="tile-circle-inner">📚</div></div>
+          <div class="tile-label">إضافة كتب PDF</div>
+        </button>
+      </div>
+
+      <!-- 1. جدول الطالبات -->
+      <section id="tabStudents" class="card">
+        <div class="toolbar">
+          <input type="text" id="searchStudent" placeholder="ابحثي باسم الطالبة أو رمزها..." oninput="renderStudentsTable()" style="flex:1; min-width:200px;" />
+          <select id="filterSession" onchange="renderStudentsTable()">
+            <option value="">كل الجلسات</option>
+            <option value="جلسة الصباح">جلسة الصباح</option>
+            <option value="جلسة العصر">جلسة العصر</option>
+            <option value="جلسة المساء">جلسة المساء</option>
+          </select>
+          <button type="button" class="pill-btn danger" onclick="clearAllStudentsData()">حذف جميع الأسماء التجريبية</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>اسم البنت</th>
+                <th>الجلسة</th>
+                <th>أيام الحضور</th>
+                <th>أيام الغياب</th>
+                <th>الآنسة المسمّعة</th>
+                <th>التسميع</th>
+                <th>النقاط</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. إضافة خبر -->
+      <section id="tabNews" class="card hidden">
+        <h2 class="brand-title" style="font-size:19px; margin-bottom:10px;">إضافة خبر (يظهر في أيقونة أخبار عند الطالبات)</h2>
+        <form onsubmit="addNewsItem(event)">
+          <div class="field"><label>نص الخبر</label><textarea id="newsText" rows="3" required placeholder="اكتبي الخبر أو الإعلان الإداري..."></textarea></div>
+          <button class="btn btn-primary" type="submit">نشر الخبر</button>
+        </form>
+        <div id="newsListAdmin" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- 3. إضافة منتج -->
+      <section id="tabShop" class="card hidden">
+        <h2 class="brand-title" style="font-size:19px; margin-bottom:10px;">إضافة منتج (يظهر في قسم الإهداء والتقدير)</h2>
+        <form onsubmit="addShopProduct(event)">
+          <div class="field"><label>اسم المنتج</label><input type="text" id="prodTitle" required placeholder="مثال: مصحف مذهب" /></div>
+          <div class="field"><label>الوصف</label><textarea id="prodDesc" rows="2" required placeholder="وصف مختصر للمنتج..."></textarea></div>
+          <div class="field"><label>النقاط المطلوبة</label><input type="number" id="prodCost" min="10" value="250" required /></div>
+          <div class="field"><label>صورة المنتج</label><input type="file" id="prodImgFile" accept="image/*" required /></div>
+          <button class="btn btn-gold" type="submit">إضافة المنتج</button>
+        </form>
+        <div id="shopListAdmin" style="margin-top:14px;"></div>
+      </section>
+
+      <!-- 4. إضافة تحدٍ -->
+      <section id="tabChallenge" class="card hidden">
+        <h2 class="brand-title" style="font-size:19px; margin-bottom:10px;">إضافة تحدٍ جديد للطالبات</h2>
+        <form onsubmit="addAdminChallenge(event)">
+          <div class="field"><label>عنوان التحدي</label><input type="text" id="admChTitle" required placeholder="مثال: ختمة مراجعة الأسبوع" /></div>
+          <div class="field"><label>الأسئلة (كل سؤال في سطر)</label><textarea id="admChQs" rows="3" required placeholder="هل أتممتِ الورد اليومي؟"></textarea></div>
+          <div class="toolbar">
+            <div class="field" style="flex:1;"><label>من الساعة</label><input type="time" id="admChStart" value="19:00" /></div>
+            <div class="field" style="flex:1;"><label>إلى الساعة</label><input type="time" id="admChEnd" value="21:00" /></div>
+          </div>
+          <button class="btn btn-primary" type="submit">اعتماد التحدي</button>
+        </form>
+      </section>
+
+      <!-- 5. إضافة كتب PDF -->
+      <section id="tabBooks" class="card hidden">
+        <h2 class="brand-title" style="font-size:19px; margin-bottom:10px;">إضافة كتاب PDF (يظهر في أيقونة كتبي عند الطالبات)</h2>
+        <form onsubmit="addPdfBook(event)">
+          <div class="field"><label>عنوان الكتاب</label><input type="text" id="bookTitle" required placeholder="مثال: شرح تحفة الأطفال" /></div>
+          <div class="field"><label>التصنيف</label><input type="text" id="bookCat" value="تجويد" required /></div>
+          <div class="field"><label>ملف PDF</label><input type="file" id="bookPdfFile" accept="application/pdf" required /></div>
+          <button class="btn btn-gold" type="submit">رفع وإضافة الكتاب</button>
+        </form>
+        <div id="booksListAdmin" style="margin-top:14px;"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- نافذة سجل الآنسة المسمّعة -->
+  <div id="teacherModal" class="modal-backdrop hidden" onclick="if(event.target.id==='teacherModal') this.classList.add('hidden')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="teacherModalTitle" class="brand-title" style="font-size:18px;"></h3>
+        <button type="button" class="btn-outline" onclick="document.getElementById('teacherModal').classList.add('hidden')">إغلاق</button>
+      </div>
+      <div id="teacherModalBody"></div>
+    </div>
+  </div>
+
+  <!-- نافذة لوحة بيانات الطالبة (3 خطوط + فلتر زمني) -->
+  <div id="studentModal" class="modal-backdrop hidden" onclick="if(event.target.id==='studentModal') this.classList.add('hidden')">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="studentModalTitle" class="brand-title" style="font-size:18px;"></h3>
+          <div id="studentModalSub" class="subtitle"></div>
+        </div>
+        <button type="button" class="btn-outline" onclick="document.getElementById('studentModal').classList.add('hidden')">إغلاق</button>
+      </div>
+      <div class="toolbar">
+        <strong style="font-size:13px;">النطاق الزمني:</strong>
+        <button type="button" class="btn-outline" id="rng-day" onclick="setStudentRange('day')">اليوم</button>
+        <button type="button" class="btn-outline" id="rng-month" onclick="setStudentRange('month')">شهر</button>
+        <button type="button" class="btn-outline" id="rng-year" onclick="setStudentRange('year')">سنة</button>
+      </div>
+      <div class="chart-box">
+        <canvas id="studentChartsCanvas" width="600" height="250" style="width:100%; height:auto; display:block;"></canvas>
+        <div class="chart-legend">
+          <span style="color:var(--burgundy);">■ خط القرآن (تقدم / تراجع)</span>
+          <span style="color:var(--olive);">■ خط النشاط (تحدّاني)</span>
+          <span style="color:var(--info-text);">■ خط الحضور والغياب</span>
+        </div>
+      </div>
+      <div id="studentChartsCards" class="charts-cards-grid"></div>
+      <div id="studentModalSummary" class="subtitle" style="font-weight:800;"></div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner hidden"></div>
+  <footer class="muezzin-footer">
+    <span>إدارة آمال — جامع الحسن</span>
+    <span>متابعة شاملة للحلقات</span>
+  </footer>
+
+  <script>
+    const ADMIN_PASS = "الحسن 979791";
+    const K = {
+      students: "amal_v2_students",
+      attendance: "amal_v2_attendance",
+      recitations: "amal_v2_recitations",
+      marks: "amal_v2_marks",
+      activeCh: "amal_v2_active_challenge",
+      chSubs: "amal_v2_ch_submissions",
+      news: "amal_v2_news_list",
+      shopCustom: "amal_v2_shop_custom",
+      booksCustom: "amal_v2_books_custom",
+      dirAuth: "amal_v2_director_auth"
+    };
+
+    let selectedStudentId = null;
+    let selectedRange = "month";
+
+    const lsGet = (k, def) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : def; } catch (_) { return def; } };
+    const lsSet = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+    function showToast(msg) {
+      const b = document.getElementById("toastBanner");
+      b.textContent = msg; b.classList.remove("hidden");
+      clearTimeout(window._dt); window._dt = setTimeout(() => b.classList.add("hidden"), 3500);
+    }
+
+    function loginDirector(e) {
+      e.preventDefault();
+      if (document.getElementById("dirPass").value.trim() !== ADMIN_PASS) {
+        document.getElementById("dirErr").textContent = "رمز الإدارة غير صحيح."; return;
+      }
+      lsSet(K.dirAuth, document.getElementById("dirName").value.trim() || "مديرة جامع الحسن");
+      showPanel();
+    }
+    function logoutDirector() {
+      localStorage.removeItem(K.dirAuth);
+      document.getElementById("directorPanel").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.add("hidden");
+      document.getElementById("directorAuth").classList.remove("hidden");
+    }
+    function showPanel() {
+      document.getElementById("directorAuth").classList.add("hidden");
+      document.getElementById("directorPanel").classList.remove("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
+      renderAll();
+    }
+
+    function switchAdminTab(tab) {
+      ["students","news","shop","challenge","books"].forEach(t => {
+        document.getElementById("tile-" + t).classList.toggle("active", t === tab);
+        document.getElementById("tab" + t[0].toUpperCase() + t.slice(1)).classList.toggle("hidden", t !== tab);
+      });
+      if (tab === "students") renderStudentsTable();
+      if (tab === "news") renderNewsAdmin();
+      if (tab === "shop") renderShopAdmin();
+      if (tab === "books") renderBooksAdmin();
+    }
+
+    function parseRecordDate(str) {
+      if (!str) return null;
+      const isoMatch = String(str).match(/(\d{4})-(\d{2})-(\d{2})/);
+      if (isoMatch) return new Date(`${isoMatch[1]}-${isoMatch[2]}-${isoMatch[3]}T00:00:00`);
+      const slashMatch = String(str).match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (slashMatch) {
+        const d = new Date(Number(slashMatch[3]), Number(slashMatch[2]) - 1, Number(slashMatch[1]));
+        return isNaN(d.getTime()) ? null : d;
+      }
+      const d = new Date(str);
+      return isNaN(d.getTime()) ? null : d;
+    }
+
+    function inSelectedRange(dateObj, range) {
+      if (!dateObj) return true;
+      const now = new Date();
+      if (range === "day") {
+        return dateObj.getFullYear() === now.getFullYear() &&
+               dateObj.getMonth() === now.getMonth() &&
+               dateObj.getDate() === now.getDate();
+      }
+      if (range === "month") {
+        return dateObj.getFullYear() === now.getFullYear() &&
+               dateObj.getMonth() === now.getMonth();
+      }
+      return dateObj.getFullYear() === now.getFullYear();
+    }
+
+    function computeStudentStats(stuId) {
+      const att = lsGet(K.attendance, {});
+      let presentDays = 0, absentDays = 0;
+      const attEvents = [];
+
+      Object.keys(att).sort().forEach(day => {
+        const rec = att[day]?.[stuId];
+        if (!rec) return;
+        const isPresent = rec.status === "present";
+        if (isPresent) presentDays++; else absentDays++;
+        attEvents.push({
+          dateObj: parseRecordDate(rec.date || day),
+          label: day.slice(5),
+          val: isPresent ? 100 : 0,
+          statusText: isPresent ? "حضور" : "غياب"
+        });
+      });
+
+      const recs = (lsGet(K.recitations, {})[stuId] || []).slice().reverse();
+      const gradeScore = g => ({ "ضعيف": 25, "متوسط": 50, "جيد": 70, "جيد جداً": 85, "ممتاز": 95, "احترافي": 100 }[g] ?? 60);
+      const teachersSet = new Set();
+      let lastTeacher = "لا يوجد", lastGrade = "—";
+
+      const quranEvents = recs.map((r, i) => {
+        const tName = (r.teacherName || r.teacherCode || "").trim();
+        if (tName) { teachersSet.add(tName); lastTeacher = tName; }
+        if (r.grade) lastGrade = r.grade;
+        const dObj = parseRecordDate(r.time);
+        const shortLbl = dObj ? `${dObj.getMonth() + 1}/${dObj.getDate()}` : `جلسة ${i + 1}`;
+        return {
+          dateObj: dObj,
+          label: shortLbl,
+          val: gradeScore(r.grade),
+          grade: r.grade || "—"
+        };
+      });
+
+      const subsAll = lsGet(K.chSubs, {});
+      const chEvents = [];
+      Object.values(subsAll).forEach(arr => {
+        (arr || []).filter(s => s.stuId === stuId).forEach((s, i) => {
+          const dObj = s.ts ? new Date(s.ts) : parseRecordDate(s.time);
+          chEvents.push({
+            dateObj: dObj,
+            label: s.time || `تحدٍ ${i + 1}`,
+            val: Math.max(0, Math.min(100, Number(s.pct) || 0))
+          });
+        });
+      });
+
+      const chAvg = chEvents.length
+        ? Math.round(chEvents.reduce((acc, x) => acc + x.val, 0) / chEvents.length)
+        : 0;
+
+      return {
+        presentDays,
+        absentDays,
+        teachers: Array.from(teachersSet),
+        lastTeacher: recs.length ? lastTeacher : "لا يوجد",
+        lastGrade,
+        recCount: recs.length,
+        recs,
+        attEvents,
+        quranEvents,
+        chEvents,
+        chCount: chEvents.length,
+        chAvg
+      };
+    }
+
+    function renderKPIs() {
+      const students = lsGet(K.students, []);
+      let totalPresent = 0, noTeacherCount = 0, totalRec = 0;
+      students.forEach(s => {
+        const st = computeStudentStats(s.id);
+        totalPresent += st.presentDays;
+        totalRec += st.recCount;
+        if (st.lastTeacher === "لا يوجد") noTeacherCount++;
+      });
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi-card"><strong>${students.length}</strong><span>إجمالي الطالبات</span></div>
+        <div class="kpi-card"><strong>${totalPresent}</strong><span>أيام الحضور المسجلة</span></div>
+        <div class="kpi-card"><strong>${totalRec}</strong><span>جلسات التسميع</span></div>
+        <div class="kpi-card"><strong>${noTeacherCount}</strong><span>بدون تسميع (لا يوجد)</span></div>
+      `;
+    }
+
+    function renderStudentsTable() {
+      const q = (document.getElementById("searchStudent").value || "").trim().toLowerCase();
+      const ses = document.getElementById("filterSession").value;
+      const list = lsGet(K.students, []).filter(s => {
+        const matchQ = !q || s.name.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
+        const matchS = !ses || s.session === ses;
+        return matchQ && matchS;
+      });
+      const tbody = document.getElementById("studentsTableBody");
+      tbody.innerHTML = list.length ? list.map(s => {
+        const st = computeStudentStats(s.id);
+        const teacherCell = st.lastTeacher === "لا يوجد"
+          ? `<span class="link-btn muted">لا يوجد</span>`
+          : `<button type="button" class="link-btn" onclick="openTeacherRecords('${s.id}', '${encodeURIComponent(st.lastTeacher)}')">${st.lastTeacher}</button>`;
+        return `
+          <tr>
+            <td><button type="button" class="link-btn" onclick="openStudentDashboard('${s.id}')">${s.name} <span class="badge-tag">${s.id}</span></button></td>
+            <td>${s.session}</td>
+            <td>${st.presentDays}</td>
+            <td>${st.absentDays}</td>
+            <td>${teacherCell}</td>
+            <td>${st.recCount ? `${st.lastGrade} (${st.recCount})` : "—"}</td>
+            <td><strong>${s.points || 0}</strong></td>
+            <td><button type="button" class="btn-danger-sm" onclick="deleteStudentRecord('${s.id}')">حذف</button></td>
+          </tr>
+        `;
+      }).join("") : `<tr><td colspan="8" style="text-align:center; padding:18px;">لا توجد بيانات طالبات بعد.</td></tr>`;
+    }
+
+    function deleteStudentRecord(stuId) {
+      const list = lsGet(K.students, []).filter(s => s.id !== stuId);
+      lsSet(K.students, list);
+
+      const recs = lsGet(K.recitations, {});
+      delete recs[stuId];
+      lsSet(K.recitations, recs);
+
+      const marks = lsGet(K.marks, {});
+      delete marks[stuId];
+      lsSet(K.marks, marks);
+
+      const att = lsGet(K.attendance, {});
+      Object.keys(att).forEach(day => {
+        if (att[day] && att[day][stuId]) delete att[day][stuId];
+      });
+      lsSet(K.attendance, att);
+
+      if (selectedStudentId === stuId) {
+        selectedStudentId = null;
+        document.getElementById("studentModal").classList.add("hidden");
+      }
+      renderAll();
+      showToast("تم حذف الطالبة وسجلاتها.");
+    }
+
+    function clearAllStudentsData() {
+      if (!confirm("هل أنتِ متأكدة من حذف جميع الأسماء التجريبية وسجلات الحضور والتسميع الخاصة بها؟")) return;
+      lsSet(K.students, []);
+      lsSet(K.recitations, {});
+      lsSet(K.marks, {});
+      lsSet(K.attendance, {});
+      selectedStudentId = null;
+      document.getElementById("studentModal").classList.add("hidden");
+      renderAll();
+      showToast("تم حذف جميع الأسماء التجريبية.");
+    }
+
+    function openTeacherRecords(stuId, encodedTeacher) {
+      const tName = decodeURIComponent(encodedTeacher);
+      const st = computeStudentStats(stuId);
+      const stu = lsGet(K.students, []).find(x => x.id === stuId);
+      const rows = st.recs.filter(r => (r.teacherName || r.teacherCode || "").trim() === tName);
+      document.getElementById("teacherModalTitle").textContent = `سجل الآنسة: ${tName} — الطالبة: ${stu?.name || stuId}`;
+      document.getElementById("teacherModalBody").innerHTML = rows.length
+        ? `<div class="table-wrap"><table class="data-table" style="min-width:460px;"><thead><tr><th>اليوم / التاريخ</th><th>الساعة</th><th>الجزء / الصفحة</th><th>التقييم</th></tr></thead><tbody>${
+            rows.map(r => {
+              const parts = String(r.time || "").split(",");
+              return `<tr><td>${parts[0] || r.time || "—"}</td><td>${parts[1] || "—"}</td><td>جزء ${r.juz || "—"} / ص ${r.page || "—"}</td><td><span class="badge-tag">${r.grade || "—"}</span></td></tr>`;
+            }).join("")
+          }</tbody></table></div>`
+        : `<p class="subtitle">لا يوجد سجل تسميع مسجل لهذه الآنسة.</p>`;
+      document.getElementById("teacherModal").classList.remove("hidden");
+    }
+
+    function openStudentDashboard(stuId) {
+      selectedStudentId = stuId;
+      selectedRange = "month";
+      const stu = lsGet(K.students, []).find(x => x.id === stuId);
+      document.getElementById("studentModalTitle").textContent = `لوحة بيانات: ${stu?.name || stuId}`;
+      document.getElementById("studentModalSub").textContent = `${stu?.session || ""} • الأجزاء: ${stu?.juz || 0}/30 • النقاط: ${stu?.points || 0}`;
+      document.getElementById("studentModal").classList.remove("hidden");
+      drawStudentCharts();
+    }
+    function setStudentRange(rng) { selectedRange = rng; drawStudentCharts(); }
+
+    function drawStudentCharts() {
+      ["day", "month", "year"].forEach(r => {
+        const btn = document.getElementById("rng-" + r);
+        btn.style.background = selectedRange === r ? "var(--burgundy)" : "#fff";
+        btn.style.color = selectedRange === r ? "#fff" : "var(--burgundy)";
+      });
+
+      const st = computeStudentStats(selectedStudentId);
+      const qFiltered = st.quranEvents.filter(x => inSelectedRange(x.dateObj, selectedRange));
+      const chFiltered = st.chEvents.filter(x => inSelectedRange(x.dateObj, selectedRange));
+      const attFiltered = st.attEvents.filter(x => inSelectedRange(x.dateObj, selectedRange));
+
+      const canvas = document.getElementById("studentChartsCanvas");
+      const ctx = canvas.getContext("2d");
+      const w = canvas.width, h = canvas.height;
+      const padL = 44, padR = 18, padT = 18, padB = 34;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.font = "11px Tajawal, sans-serif";
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      for (let g = 0; g <= 4; g++) {
+        const pct = 100 - g * 25;
+        const y = padT + (plotH * g) / 4;
+        ctx.strokeStyle = "#e8dac6";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(w - padR, y);
+        ctx.stroke();
+
+        ctx.fillStyle = "#5d4950";
+        ctx.fillText(`${pct}%`, padL - 7, y);
+      }
+
+      const drawSeries = (events, color) => {
+        if (!events.length) return;
+        ctx.strokeStyle = color;
+        ctx.fillStyle = color;
+        ctx.lineWidth = 2.8;
+
+        ctx.beginPath();
+        events.forEach((ev, idx) => {
+          const x = events.length === 1
+            ? padL + plotW / 2
+            : padL + (idx / (events.length - 1)) * plotW;
+          const y = padT + plotH - (ev.val / 100) * plotH;
+          if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        });
+        ctx.stroke();
+
+        events.forEach((ev, idx) => {
+          const x = events.length === 1
+            ? padL + plotW / 2
+            : padL + (idx / (events.length - 1)) * plotW;
+          const y = padT + plotH - (ev.val / 100) * plotH;
+          ctx.beginPath();
+          ctx.arc(x, y, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (events.length <= 8 || idx === 0 || idx === events.length - 1) {
+            ctx.save();
+            ctx.textAlign = "center";
+            ctx.textBaseline = "top";
+            ctx.fillStyle = "#5d4950";
+            ctx.fillText(ev.label, x, h - padB + 8);
+            ctx.restore();
+          }
+        });
+      };
+
+      drawSeries(attFiltered, "#0d47a1");
+      drawSeries(chFiltered, "#4a5a3a");
+      drawSeries(qFiltered, "#6b1d36");
+
+      let qTrendText = "لا توجد جلسات";
+      if (qFiltered.length >= 2) {
+        const diff = qFiltered[qFiltered.length - 1].val - qFiltered[qFiltered.length - 2].val;
+        qTrendText = diff > 0 ? "تقدم ↑" : diff < 0 ? "تراجع ↓" : "ثبات —";
+      } else if (qFiltered.length === 1) {
+        qTrendText = `جلسة واحدة (${qFiltered[0].grade})`;
+      }
+
+      const attPresent = attFiltered.filter(x => x.val === 100).length;
+      const attAbsent = attFiltered.filter(x => x.val === 0).length;
+      const chAvgRange = chFiltered.length
+        ? Math.round(chFiltered.reduce((a, b) => a + b.val, 0) / chFiltered.length) + "%"
+        : "لا يوجد";
+
+      document.getElementById("studentChartsCards").innerHTML = `
+        <div class="kpi-card" style="padding:9px;">
+          <span style="color:var(--burgundy);">القرآن</span>
+          <strong style="font-size:15px;">${qTrendText}</strong>
+          <span style="font-size:11px;">${qFiltered.length} تسميع</span>
+        </div>
+        <div class="kpi-card" style="padding:9px;">
+          <span style="color:var(--olive);">النشاط (تحدّاني)</span>
+          <strong style="font-size:15px;">${chAvgRange}</strong>
+          <span style="font-size:11px;">${chFiltered.length} مشاركة</span>
+        </div>
+        <div class="kpi-card" style="padding:9px;">
+          <span style="color:var(--info-text);">الحضور / الغياب</span>
+          <strong style="font-size:15px;">${attPresent} / ${attAbsent}</strong>
+          <span style="font-size:11px;">ضمن النطاق</span>
+        </div>
+      `;
+
+      const noDataNote = (!qFiltered.length && !chFiltered.length && !attFiltered.length)
+        ? "لا توجد سجلات فعلية ضمن هذا النطاق الزمني بعد، لذلك الخطوط فارغة ولا يتم اختلاق بيانات."
+        : `آخر تقييم: ${st.lastGrade} • إجمالي الحضور: ${st.presentDays} • إجمالي الغياب: ${st.absentDays}.`;
+
+      document.getElementById("studentModalSummary").textContent = noDataNote;
+    }
+
+    function addNewsItem(e) {
+      e.preventDefault();
+      const txt = document.getElementById("newsText").value.trim(); if (!txt) return;
+      const list = lsGet(K.news, []);
+      list.unshift({ id: "n-" + Date.now(), text: txt, date: new Date().toLocaleString("ar-SY") });
+      lsSet(K.news, list); document.getElementById("newsText").value = "";
+      showToast("تم نشر الخبر."); renderNewsAdmin();
+    }
+    function renderNewsAdmin() {
+      const list = lsGet(K.news, []);
+      document.getElementById("newsListAdmin").innerHTML = list.map(n => `
+        <div class="card" style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <span>${n.text} <span class="badge-tag">${n.date}</span></span>
+          <button class="btn-outline" onclick="deleteNews('${n.id}')">حذف</button>
+        </div>
+      `).join("");
+    }
+    function deleteNews(id) { lsSet(K.news, lsGet(K.news, []).filter(x => x.id !== id)); renderNewsAdmin(); }
+
+    function addShopProduct(e) {
+      e.preventDefault();
+      const file = document.getElementById("prodImgFile").files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const list = lsGet(K.shopCustom, []);
+        list.unshift({
+          id: "sp-" + Date.now(),
+          title: document.getElementById("prodTitle").value.trim(),
+          desc: document.getElementById("prodDesc").value.trim(),
+          cost: Number(document.getElementById("prodCost").value) || 200,
+          img: reader.result
+        });
+        lsSet(K.shopCustom, list);
+        e.target.reset();
+        showToast("تمت إضافة المنتج."); renderShopAdmin();
+      };
+      reader.readAsDataURL(file);
+    }
+    function renderShopAdmin() {
+      const list = lsGet(K.shopCustom, []);
+      document.getElementById("shopListAdmin").innerHTML = list.map(p => `
+        <div class="card" style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img src="${p.img}" alt="${p.title}" style="width:48px; height:48px; object-fit:cover; border-radius:8px;" />
+            <div><strong>${p.title}</strong> <span class="badge-tag">${p.cost} نقطة</span><div class="subtitle">${p.desc}</div></div>
+          </div>
+          <button class="btn-outline" onclick="deleteProd('${p.id}')">حذف</button>
+        </div>
+      `).join("");
+    }
+    function deleteProd(id) { lsSet(K.shopCustom, lsGet(K.shopCustom, []).filter(x => x.id !== id)); renderShopAdmin(); }
+
+    function addAdminChallenge(e) {
+      e.preventDefault();
+      const title = document.getElementById("admChTitle").value.trim();
+      const qs = document.getElementById("admChQs").value.split("\n").map(x => x.trim()).filter(Boolean);
+      if (!title || !qs.length) return;
+      lsSet(K.activeCh, {
+        id: "ch-adm-" + Date.now(),
+        title, questions: qs,
+        startTime: document.getElementById("admChStart").value,
+        endTime: document.getElementById("admChEnd").value,
+        createdAt: new Date().toLocaleString("ar-SY")
+      });
+      e.target.reset();
+      showToast("تم اعتماد التحدي الجديد للطالبات.");
+    }
+
+    function addPdfBook(e) {
+      e.preventDefault();
+      const file = document.getElementById("bookPdfFile").files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const list = lsGet(K.booksCustom, []);
+        list.unshift({
+          id: "b-" + Date.now(),
+          title: document.getElementById("bookTitle").value.trim(),
+          cat: document.getElementById("bookCat").value.trim() || "PDF",
+          fileName: file.name,
+          dataUrl: reader.result
+        });
+        lsSet(K.booksCustom, list);
+        e.target.reset();
+        showToast("تمت إضافة كتاب PDF."); renderBooksAdmin();
+      };
+      reader.readAsDataURL(file);
+    }
+    function renderBooksAdmin() {
+      const list = lsGet(K.booksCustom, []);
+      document.getElementById("booksListAdmin").innerHTML = list.map(b => `
+        <div class="card" style="padding:10px 14px; display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div><strong>${b.title}</strong> <span class="badge-tag">${b.cat}</span> <span class="subtitle">(${b.fileName})</span></div>
+          <button class="btn-outline" onclick="deleteBook('${b.id}')">حذف</button>
+        </div>
+      `).join("");
+    }
+    function deleteBook(id) { lsSet(K.booksCustom, lsGet(K.booksCustom, []).filter(x => x.id !== id)); renderBooksAdmin(); }
+
+    function exportBackup() {
+      const payload = {};
+      Object.keys(localStorage).filter(k => k.startsWith("amal_v2_")).forEach(k => payload[k] = localStorage.getItem(k));
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `amal-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+    function importBackup(ev) {
+      const f = ev.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(r.result);
+          Object.entries(data).forEach(([k, v]) => { if (k.startsWith("amal_v2_")) localStorage.setItem(k, v); });
+          showToast("تم استيراد البيانات بنجاح."); renderAll();
+        } catch (_) { showToast("ملف غير صالح."); }
+      };
+      r.readAsText(f);
+    }
+
+    function renderAll() { renderKPIs(); renderStudentsTable(); }
+
+    (function init() {
+      if (lsGet(K.dirAuth, null)) showPanel();
+    })();
+  </script>
+</body>
+</html>
