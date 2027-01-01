@@ -1,4 +1,5 @@
 {
+  "id": "./",
   "name": "آمال — جامع الحسن",
   "short_name": "آمال",
   "description": "تطبيق إدارة حلقات القرآن الكريم، الحضور والتسميع، الأذكار، القبلة، وتحدّاني — يعمل دون إنترنت.",
@@ -11,12 +12,6 @@
   "background_color": "#f8f1e6",
   "theme_color": "#6b1d36",
   "icons": [
-    {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
     {
       "src": "./icon-512.png",
       "sizes": "512x512",
