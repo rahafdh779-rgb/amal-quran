@@ -1,0 +1,28 @@
+{
+  "background_color": "#f8f1e6",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "مال — جامع الحسن",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "آمال",
+  "start_url": "/",
+  "theme_color": "#6b1d36",
+  "icons": [
+    {
+      "src": "https://rahafdh779-rgb.github.io/amal-quran/icon-192.png",
+      "type": "image/jpeg",
+      "sizes": "1024x1024",
+      "isSquare": true,
+      "isPng": true,
+      "isWebp": false,
+      "isJpg": true,
+      "width": 1024,
+      "is512x512": false,
+      "is256x256": false,
+      "is192x192": false
+    }
+  ],
+  "id": "./index.html",
+  "description": "تطبيق إدارة حلقات القرآن الكريم، الحضور والتسميع، الأذكار، القبلة، وتحدّاني — يعمل دون إنترنت."
+}
